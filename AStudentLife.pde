@@ -69,13 +69,10 @@ void draw(){
   
   student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
-  if(student.beingAttacked && !student.isHealthEmpty()){
-      student.removeHealth(0.2);
-      if(student.isHealthEmpty())
-      {
-        exit();
-      }
+  if(student.isHealthEmpty()){
+    exit();
   }
+  
   
   displayPositionData();
   
@@ -93,6 +90,7 @@ void displayPositionData(){
   String s = "\nvx: "+student.vx+" vy: "+student.vy + "\ncollisionSide: "+student.collisionSide;
   String s2 = "\nHealth: " + student.getHealth() + "\nMonsters: " + monstersAmount + "  Seconds: " + second();
   String direction = "\nLeft: " + student.directionLeft + "\nRight: " + student.directionRight;
+
   text(s, 50, 80);
   text(s2, 50, 140);
   text(direction, 50, 200);

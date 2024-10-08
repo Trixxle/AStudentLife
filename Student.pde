@@ -50,31 +50,6 @@ class Student {
   }
 
   // Functions
-
-  //void monsterCollision(Monster monsterToCheck){
-  //  //for(Monster monster : monsters){
-  //    float dx = (x + halfWidth) - (monsterToCheck.x + monsterToCheck.halfWidth);
-  //    float dy = (y + halfHeight) - (monsterToCheck.y + monsterToCheck.halfHeight);
-  
-  //    float combinedHalfWidths = halfWidth + monsterToCheck.halfWidth;
-  //    float combinedHalfHeights = halfHeight + monsterToCheck.halfHeight;
-  //if(abs(dx) < combinedHalfWidths) {
-  //  if(abs(dy) < combinedHalfHeights){
-  //    float overlapX = combinedHalfWidths - abs(dx);
-  //    float overlapY = combinedHalfHeights - abs(dy);
-      
-  //    if(overlapX >= overlapY){
-  //      if(dy > 0) beingAttacked = true;
-  //      else beingAttacked = true; 
-  //      }
-  //      else{
-  //        if(dx > 0) beingAttacked = true;   
-  //        else beingAttacked = true;
-  //        }
-  //      }
-  //    }
-  //    else beingAttacked = false;
-  //}
   
   void monsterCollision(Monster monsterToCheck){  
   float dx = (x + halfWidth) - (monsterToCheck.x + monsterToCheck.halfWidth);
