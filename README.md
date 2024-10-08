@@ -3,7 +3,7 @@
 ### By Jorn ten Kate
 
 
-## This is a small game created for an assignment for the minor Create Design and Technology at Saxion.
+## This is a small game created for an assignment for the minor Creative Design and Technology at Saxion.
 
 ### Gamplay:
 	You are a student that is on the run from your responsibilities. It is very dark and you must
