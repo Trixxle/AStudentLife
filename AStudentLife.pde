@@ -17,10 +17,15 @@ boolean right = false;
 boolean up = false;
 boolean down = false;
 boolean space = false;
+boolean mouse = false;
+
+int monsterSpawnRate = 1;
 
 Student student = new Student();
-//Monster[] monsters = {new Monster(student)};
 ArrayList<Monster> monsters = new ArrayList<Monster>();
+Flashlight flashlight = new Flashlight();
+
+// Platforms
 Platform[] platforms = {new Platform(360, 550, 200, 25, "safe", student), new Platform(940, 550, 200, 25, "safe", student), new Platform(650, 450, 200, 25, "safe", student), new Platform(360, 350, 200, 25, "safe", student),
 new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 25, "safe", student), new Platform(1810, 550, 200, 25, "safe", student), new Platform(1520, 450, 200, 25, "safe", student)};
 
@@ -38,7 +43,7 @@ void setup(){
 
 void draw(){
   
-  if(second() % 1 == 0 && !timeLock){
+  if(second() % monsterSpawnRate == 0 && !timeLock){
     timeLock = true;
     timeWhenLocked = second();
     //monsters[monstersAmount] = new Monster(student);
@@ -54,6 +59,8 @@ void draw(){
   }
     
   background(0);
+  
+  flashlight.display();
 
   student.display();
  
@@ -68,16 +75,17 @@ void draw(){
   
   student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
+  // GAME OVER
   if(student.isHealthEmpty()){
     exit();
   }
   
   displayPositionData();
     
-  displayHealth();
+  displayPlayerHealth();
 }
 
-void displayHealth(){
+void displayPlayerHealth(){
   noStroke();
   fill(255, 0, 0);
   rect(50,50,student.getHealth()*2,25);
@@ -131,4 +139,12 @@ void keyReleased() {
     up = false;
       break;
   }
+}
+
+void mousePressed() {
+  if(mouseButton == LEFT) flashlight.turnOn();
+}
+
+void mouseReleased() {
+  if(mouseButton == LEFT) flashlight.turnOff();
 }
