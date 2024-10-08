@@ -22,6 +22,7 @@ class Platform{
   void display(){
     if(directionToFollow.directionLeft == true) x -= directionToFollow.vx;
     if(directionToFollow.directionRight == true) x -= directionToFollow.vx;
+    noStroke();
     fill(fillColor);
     rect(x,y,w,h);
   }

@@ -63,33 +63,33 @@ class Monster {
       
       if(overlapX >= overlapY){
         if(dy > 0){
-          target.beingAttacked = true;
           target.removeHealth(0.2);
+          attacking = true;
         }
         if(dy < 0){
-          target.beingAttacked = true;
           target.removeHealth(0.2);
+          attacking = true;
         }
       }
       else{
         if(dx > 0){
-          target.beingAttacked = true;
           target.removeHealth(0.2);
+          attacking = true;
         }
         if(dx < 0){
-          target.beingAttacked = true;
           target.removeHealth(0.2);
+          attacking = true;
         }
       }
     }
     else{
       // No collision on Y
-      target.beingAttacked = false;
+      attacking = false;
     }
   }
   else{
     // No collision on X
-    target.beingAttacked = false;
+    attacking = false;
   }
 }
 
@@ -225,7 +225,7 @@ class Monster {
   void display() {
     if (debugging) {
       noFill();
-      stroke( attacking ? color( 255, 0, 0 ) : color(0, 255, 255) );
+      stroke( attacking ? color( 255, 255, 0 ) : color(0, 255, 255) );
       strokeWeight( attacking ? 2 : 1 );
       //circle( position.x, position.y, size );
       rect(x,y,w,h);

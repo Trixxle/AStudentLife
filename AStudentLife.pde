@@ -73,7 +73,7 @@ void draw(){
   }
   
   displayPositionData();
-  
+    
   displayHealth();
 }
 
