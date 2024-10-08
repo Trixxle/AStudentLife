@@ -51,45 +51,45 @@ class Student {
 
   // Functions
   
-  void monsterCollision(Monster monsterToCheck){  
-  float dx = (x + halfWidth) - (monsterToCheck.x + monsterToCheck.halfWidth);
-  float dy = (y + halfHeight) - (monsterToCheck.y + monsterToCheck.halfHeight);
+//  void monsterCollision(Monster monsterToCheck){  
+//  float dx = (x + halfWidth) - (monsterToCheck.x + monsterToCheck.halfWidth);
+//  float dy = (y + halfHeight) - (monsterToCheck.y + monsterToCheck.halfHeight);
   
-  float combinedHalfWidths = halfWidth + monsterToCheck.halfWidth;
-  float combinedHalfHeights = halfHeight + monsterToCheck.halfHeight;
+//  float combinedHalfWidths = halfWidth + monsterToCheck.halfWidth;
+//  float combinedHalfHeights = halfHeight + monsterToCheck.halfHeight;
   
-  if(abs(dx) < combinedHalfWidths) {
-    if(abs(dy) < combinedHalfHeights){
-      float overlapX = combinedHalfWidths - abs(dx);
-      float overlapY = combinedHalfHeights - abs(dy);
+//  if(abs(dx) < combinedHalfWidths) {
+//    if(abs(dy) < combinedHalfHeights){
+//      float overlapX = combinedHalfWidths - abs(dx);
+//      float overlapY = combinedHalfHeights - abs(dy);
       
-      if(overlapX >= overlapY){
-        if(dy > 0){
-          beingAttacked = true;
-        }
-        if(dy < 0){
-          beingAttacked = true;
-        }
-      }
-      else{
-        if(dx > 0){
-          beingAttacked = true;
-        }
-        if(dx < 0){
-          beingAttacked = true;
-        }
-      }
-    }
-    else{
-      // No collision on Y
-      beingAttacked = false;
-    }
-  }
-  else{
-    // No collision on X
-    beingAttacked = false;
-  }
-}
+//      if(overlapX >= overlapY){
+//        if(dy > 0){
+//          beingAttacked = true;
+//        }
+//        if(dy < 0){
+//          beingAttacked = true;
+//        }
+//      }
+//      else{
+//        if(dx > 0){
+//          beingAttacked = true;
+//        }
+//        if(dx < 0){
+//          beingAttacked = true;
+//        }
+//      }
+//    }
+//    else{
+//      // No collision on Y
+//      beingAttacked = false;
+//    }
+//  }
+//  else{
+//    // No collision on X
+//    beingAttacked = false;
+//  }
+//}
 
   void spawn(float newX, float newY) {
     x = newX;

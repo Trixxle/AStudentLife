@@ -48,7 +48,50 @@ class Monster {
   }
 
   // Functions
-
+  
+  void playerCollision(){  
+  float dx = (x + halfWidth) - (target.x + target.halfWidth);
+  float dy = (y + halfHeight) - (target.y + target.halfHeight);
+  
+  float combinedHalfWidths = halfWidth + target.halfWidth;
+  float combinedHalfHeights = halfHeight + target.halfHeight;
+  
+  if(abs(dx) < combinedHalfWidths) {
+    if(abs(dy) < combinedHalfHeights){
+      float overlapX = combinedHalfWidths - abs(dx);
+      float overlapY = combinedHalfHeights - abs(dy);
+      
+      if(overlapX >= overlapY){
+        if(dy > 0){
+          target.beingAttacked = true;
+          target.removeHealth(0.2);
+        }
+        if(dy < 0){
+          target.beingAttacked = true;
+          target.removeHealth(0.2);
+        }
+      }
+      else{
+        if(dx > 0){
+          target.beingAttacked = true;
+          target.removeHealth(0.2);
+        }
+        if(dx < 0){
+          target.beingAttacked = true;
+          target.removeHealth(0.2);
+        }
+      }
+    }
+    else{
+      // No collision on Y
+      target.beingAttacked = false;
+    }
+  }
+  else{
+    // No collision on X
+    target.beingAttacked = false;
+  }
+}
 
   void spawn(float newX, float newY) {
     x = newX;
@@ -188,6 +231,7 @@ class Monster {
       rect(x,y,w,h);
     }
     movementLogic();
+    playerCollision();
   }
 
   // Accessors

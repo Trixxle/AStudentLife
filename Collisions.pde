@@ -1,5 +1,6 @@
 String platformCollision(Monster r1, Platform r2){
   if(r1.vy < 0) return "none";
+  if(r1.y + r1.halfHeight > r2.y + r2.halfHeight) return "none";
   
   float dx = (r1.x + r1.halfWidth) - (r2.x + r2.halfWidth);
   float dy = (r1.y + r1.halfHeight) - (r2.y + r2.halfHeight);
@@ -23,11 +24,11 @@ String platformCollision(Monster r1, Platform r2){
         }
       }
       else{
-        if(dx > 0 && r1.x - r1.halfWidth > r2.x + r2.halfWidth){
+        if(dx > 0){
           r1.x += overlapX;
           return "left";
         }
-        if(dx < 0 && r1.x + r1.halfWidth < r2.x - r2.halfWidth){
+        if(dx < 0){
           r1.x -= overlapX;
           return "right";
         }

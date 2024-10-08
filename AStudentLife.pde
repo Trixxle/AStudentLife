@@ -42,11 +42,11 @@ void draw(){
     timeLock = true;
     timeWhenLocked = second();
     //monsters[monstersAmount] = new Monster(student);
-    //monsters.add(new Monster(student));
-    //++monstersAmount;
+    monsters.add(new Monster(student));
+    ++monstersAmount;
   }
   
-  if(second() == timeWhenLocked + 1) timeLock = false;
+  if(second() == timeWhenLocked + 1 || (timeWhenLocked == 59 && second() == 0)) timeLock = false;
   
   student.debugging = true;
   for(Monster monster : monsters){
@@ -59,7 +59,6 @@ void draw(){
  
   for(Monster monster : monsters){
     monster.collisionSide = platformCollision(monster, closestPlatform(monster, platforms));
-    student.monsterCollision(monster);
     monster.display();
   }
   
@@ -72,7 +71,6 @@ void draw(){
   if(student.isHealthEmpty()){
     exit();
   }
-  
   
   displayPositionData();
   
@@ -90,7 +88,6 @@ void displayPositionData(){
   String s = "\nvx: "+student.vx+" vy: "+student.vy + "\ncollisionSide: "+student.collisionSide;
   String s2 = "\nHealth: " + student.getHealth() + "\nMonsters: " + monstersAmount + "  Seconds: " + second();
   String direction = "\nLeft: " + student.directionLeft + "\nRight: " + student.directionRight;
-
   text(s, 50, 80);
   text(s2, 50, 140);
   text(direction, 50, 200);
