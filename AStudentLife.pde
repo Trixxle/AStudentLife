@@ -1,3 +1,5 @@
+import java.util.Iterator;
+
 // Colors for quick color usage
 
 // Global world variables
@@ -26,6 +28,8 @@ Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
 
+Iterator<Monster> monsterItr = monsters.iterator();
+
 // Platforms
 Platform[] platforms = {new Platform(360, 550, 200, 25, "safe", student), new Platform(940, 550, 200, 25, "safe", student), new Platform(650, 450, 200, 25, "safe", student), new Platform(360, 350, 200, 25, "safe", student),
 new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 25, "safe", student), new Platform(1810, 550, 200, 25, "safe", student), new Platform(1520, 450, 200, 25, "safe", student)};
@@ -50,7 +54,7 @@ void draw(){
     timeLock = true;
     timeWhenLocked = second();
     //monsters[monstersAmount] = new Monster(student);
-    monsters.add(new Monster(student));
+    monsters.add(new Monster(student, flashlight, monstersAmount));
     ++monstersAmount;
   }
   
@@ -86,6 +90,15 @@ void draw(){
   displayPositionData();
     
   displayPlayerHealth();
+  
+  //while(monsterItr.hasNext()){
+  //  Monster monsterDeadCheck = monsterItr.next();
+  //  if(monsterDeadCheck.isDead) monsterItr.remove();
+  //}
+  
+  for(Monster monster : monsters){
+    if(monster.isDead) monsters.remove(monster.ID);
+  }
 }
 
 void displayPlayerHealth(){
