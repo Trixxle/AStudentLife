@@ -1,4 +1,5 @@
 class Flashlight{
+  
   boolean on;
   
   float x, y, w;
@@ -9,7 +10,7 @@ class Flashlight{
     on = false;
     x = mouseX;
     y = mouseY;
-    w = 300;
+    w = 500;
   }
  
   //Functions
@@ -27,13 +28,16 @@ class Flashlight{
   }
   
   void display(){
-    if(!on) return;
+    if(!on){
+      background(0);
+    }
     else{
       noFill();
       strokeWeight(1);
       stroke(255,75,75);
       movementLogic();
       circle(x, y, w);
+      image(flashlightMask, mouseX, mouseY);
     }
   }
   

@@ -1,6 +1,7 @@
 // Colors for quick color usage
 
 // Global world variables
+PImage flashlightMask;
 float GRAVITY = 0.3;
 float FRICTION = 0.96;
 float BOUNCE = -0.7;
@@ -30,6 +31,8 @@ Platform[] platforms = {new Platform(360, 550, 200, 25, "safe", student), new Pl
 new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 25, "safe", student), new Platform(1810, 550, 200, 25, "safe", student), new Platform(1520, 450, 200, 25, "safe", student)};
 
 void setup(){
+  flashlightMask = loadImage("FlashlightMask.png");
+  imageMode(CENTER);
   size(1500,800);
   textSize(24);
   
@@ -60,8 +63,6 @@ void draw(){
     
   background(0);
   
-  flashlight.display();
-
   student.display();
  
   for(Monster monster : monsters){
@@ -79,6 +80,8 @@ void draw(){
   if(student.isHealthEmpty()){
     exit();
   }
+  
+  flashlight.display();
   
   displayPositionData();
     

@@ -58,17 +58,17 @@ class Student {
 
   void collideCheck() {
     // Left
-    if(x < 0 + 100){
+    if(x < 0 + 200){
       //vx *= BOUNCE;
-      x = 0 + 100;
+      x = 0 + 200;
       directionLeft = true;
     }
     else directionLeft = false;
     
     // Right
-    if(x + w > width - 100){
+    if(x + w > width - 200){
       //vx *= BOUNCE;
-      x = width - 100 - w;
+      x = width - 200 - w;
       directionRight = true;
     }
     else directionRight = false;
