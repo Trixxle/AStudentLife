@@ -28,13 +28,14 @@ Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
 
-Iterator<Monster> monsterItr = monsters.iterator();
+//Iterator<Monster> monsterItr = monsters.iterator();
 
 // Platforms
 Platform[] platforms = {new Platform(360, 550, 200, 25, "safe", student), new Platform(940, 550, 200, 25, "safe", student), new Platform(650, 450, 200, 25, "safe", student), new Platform(360, 350, 200, 25, "safe", student),
 new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 25, "safe", student), new Platform(1810, 550, 200, 25, "safe", student), new Platform(1520, 450, 200, 25, "safe", student)};
 
 void setup(){
+  //frameRate(90);
   flashlightMask = loadImage("FlashlightMask.png");
   imageMode(CENTER);
   size(1500,800);
@@ -44,8 +45,6 @@ void setup(){
   //for(int i = 0; i < frames; ++i){
   //spriteImages[i] = loadImage("student"+nf(i+1,4)+".png");
   //}
-  
-
 }
 
 void draw(){
@@ -54,7 +53,7 @@ void draw(){
     timeLock = true;
     timeWhenLocked = second();
     //monsters[monstersAmount] = new Monster(student);
-    monsters.add(new Monster(student, flashlight, monstersAmount));
+    monsters.add(new Monster(student, flashlight));
     ++monstersAmount;
   }
   
@@ -91,14 +90,12 @@ void draw(){
     
   displayPlayerHealth();
   
-  //while(monsterItr.hasNext()){
-  //  Monster monsterDeadCheck = monsterItr.next();
-  //  if(monsterDeadCheck.isDead) monsterItr.remove();
-  //}
-  
-  for(Monster monster : monsters){
-    if(monster.isDead) monsters.remove(monster.ID);
-  }
+  for (Iterator<Monster> monsterItr = monsters.iterator(); monsterItr.hasNext();) {
+    Monster monsterDeadCheck = monsterItr.next();
+    if(monsterDeadCheck.isDead) {
+        monsterItr.remove();
+    }
+  } //<>//
 }
 
 void displayPlayerHealth(){

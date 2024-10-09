@@ -12,9 +12,7 @@ class Monster {
   boolean isVisible = false;
   boolean isOnGround = false;
   boolean isDead = false;
-  
-  int ID;
-  
+    
   float halfWidth, halfHeight;
   String collisionSide;
     
@@ -24,8 +22,7 @@ class Monster {
   float w, h, x, y, vx, vy, accelerationX, accelerationY, speedLimit, personalSpeedDeviation;
 
   // Constructors
-  Monster(Student newTarget, Flashlight newFlashlight, int newID) {
-    ID = newID;
+  Monster(Student newTarget, Flashlight newFlashlight) {
     target = newTarget;
     flashlightTarget = newFlashlight;
     personalSpeedDeviation = random(-0.8,0.8);
@@ -69,8 +66,7 @@ class Monster {
         return;
       }
       else{
-        removeHealth(0.6);
-        //removeHealth((500 - distanceFromFlashlight) * 0.00005);
+        removeHealth((500 - distanceFromFlashlight) * 0.00005);
       }
     }
   }
