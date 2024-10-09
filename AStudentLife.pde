@@ -13,6 +13,7 @@ int frames = 24;
 int monstersAmount = 0;
 
 boolean timeLock = false;
+int timeWhenLocked = 0;
   
 boolean left = false;
 boolean right = false;
@@ -21,9 +22,8 @@ boolean down = false;
 boolean space = false;
 boolean mouse = false;
 
-float timeWhenLocked = 0;
-float spawnTime = 0;
-float monsterSpawnRate = 80;
+int spawnTime = 0;
+int monsterSpawnRate = 80;
 
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
