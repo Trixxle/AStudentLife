@@ -41,6 +41,7 @@ void setup(){
   //frameRate(90);
   flashlightMask = loadImage("FlashlightMask.png");
   groundTiles.add(loadImage("ground.png"));
+  groundTiles.add(loadImage("ground.png"));
   imageMode(CENTER);
   size(1500,800);
   textSize(24);

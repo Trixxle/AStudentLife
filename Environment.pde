@@ -1,31 +1,27 @@
 class Environment{
   
-  float x, y, halfWidth, halfHeight;
+  float environmentX, environmentY, x, y, halfWidthGround, halfHeightGround;
   
   Student directionToFollow;
   
   // Constructor
   Environment(Student newStudent){
-    directionToFollow = newStudent;
+    student = newStudent;
+    environmentX = 0;
+    environmentY = 0;
     x = 750;
     y = 737.5;
-    halfWidth = x/2;
-    halfHeight = y/2;
+    halfWidthGround = x/2;
+    halfHeightGround = y/2;
   }
   
   // Functions
-  void edgeCheck(){
-  }
   
   void display(){
-    if(directionToFollow.directionLeft == true) x -= directionToFollow.vx;
-    if(directionToFollow.directionRight == true) x -= directionToFollow.vx;
-    for (Iterator<PImage> groundItr = groundTiles.iterator(); groundItr.hasNext();) {
-      PImage groundEdgeCheck = groundItr.next();
-      
-   }
-   for(PImage ground : groundTiles){
-     image(ground, x, y);
-   }
+    if(student.directionLeft == true) x -= student.vx;
+    if(student.directionRight == true) y -= student.vx;
+    
+    // Ground
+    //groundX += environmentX;
   }
 }
