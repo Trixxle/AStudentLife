@@ -243,6 +243,12 @@ class Monster {
   void removeHealth(float healthToRemove) {
     health = health - healthToRemove;
   }
+  
+  void healthBar(){
+    noStroke();
+    fill(255, 0, 0);
+    rect(x-10, y-20, health * 0.7,5);
+  }
 
   void display() {
     if (debugging) {
@@ -254,6 +260,7 @@ class Monster {
     }
     movementLogic();
     playerCollision();
+    healthBar();
     seenByFlashlight();
   }
 

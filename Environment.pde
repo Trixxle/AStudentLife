@@ -1,6 +1,7 @@
 class Environment{
   
   float environmentX, environmentY, x, y, halfWidthGround, halfHeightGround;
+  ArrayList<Ground> groundTiles = new ArrayList<Ground>();
   
   Student directionToFollow;
   
@@ -22,6 +23,8 @@ class Environment{
     if(student.directionRight == true) y -= student.vx;
     
     // Ground
-    //groundX += environmentX;
+    for(Ground tile : groundTiles){
+      tile.display();
+    }
   }
 }
