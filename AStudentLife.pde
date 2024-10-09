@@ -28,6 +28,8 @@ int monsterSpawnRate = 80;
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
+ArrayList<PImage> groundTiles = new ArrayList<PImage>();
+Environment environment = new Environment(student);
 
 //Iterator<Monster> monsterItr = monsters.iterator();
 
@@ -38,6 +40,7 @@ new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 2
 void setup(){
   //frameRate(90);
   flashlightMask = loadImage("FlashlightMask.png");
+  groundTiles.add(loadImage("ground.png"));
   imageMode(CENTER);
   size(1500,800);
   textSize(24);
@@ -49,7 +52,6 @@ void setup(){
 }
 
 void draw(){
-  
   if(spawnTime % monsterSpawnRate == 0 && !timeLock){
     timeLock = true;
     timeWhenLocked = spawnTime;
@@ -69,6 +71,8 @@ void draw(){
     
   background(0);
   
+  environment.display();
+  
   student.display();
  
   for(Monster monster : monsters){
@@ -86,7 +90,7 @@ void draw(){
   if(student.isHealthEmpty()){
     exit();
   }
-  
+        
   flashlight.display();
   
   displayPositionData();
