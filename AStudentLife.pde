@@ -13,7 +13,6 @@ int frames = 24;
 int monstersAmount = 0;
 
 boolean timeLock = false;
-int timeWhenLocked = 0;
   
 boolean left = false;
 boolean right = false;
@@ -22,7 +21,9 @@ boolean down = false;
 boolean space = false;
 boolean mouse = false;
 
-int monsterSpawnRate = 1;
+float timeWhenLocked = 0;
+float spawnTime = 0;
+float monsterSpawnRate = 80;
 
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
@@ -49,15 +50,17 @@ void setup(){
 
 void draw(){
   
-  if(second() % monsterSpawnRate == 0 && !timeLock){
+  if(spawnTime % monsterSpawnRate == 0 && !timeLock){
     timeLock = true;
-    timeWhenLocked = second();
+    timeWhenLocked = spawnTime;
     //monsters[monstersAmount] = new Monster(student);
     monsters.add(new Monster(student, flashlight));
     ++monstersAmount;
   }
   
-  if(second() == timeWhenLocked + 1 || (timeWhenLocked == 59 && second() == 0)) timeLock = false;
+  ++spawnTime;
+  
+  if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
   
   student.debugging = true;
   for(Monster monster : monsters){
@@ -90,12 +93,15 @@ void draw(){
     
   displayPlayerHealth();
   
+  // Remove Dead Monsters
   for (Iterator<Monster> monsterItr = monsters.iterator(); monsterItr.hasNext();) {
     Monster monsterDeadCheck = monsterItr.next();
     if(monsterDeadCheck.isDead) {
         monsterItr.remove();
+        --monstersAmount;
     }
-  } //<>//
+  }
+  monsterSpawnRate *= 1.005; //<>//
 }
 
 void displayPlayerHealth(){

@@ -66,7 +66,7 @@ class Monster {
         return;
       }
       else{
-        removeHealth((500 - distanceFromFlashlight) * 0.00005);
+        removeHealth((500 - distanceFromFlashlight) * 0.0009);
       }
     }
   }
