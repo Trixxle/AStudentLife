@@ -1,9 +1,12 @@
 import java.util.Iterator;
+import java.util.ListIterator;
 
 // Colors for quick color usage
 
 // Global world variables
 PImage flashlightMask;
+PImage groundTile;
+
 float GRAVITY = 0.3;
 float FRICTION = 0.96;
 float BOUNCE = -0.7;
@@ -29,6 +32,7 @@ Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
 Environment environment = new Environment(student);
+ArrayList<Ground> groundTiles = new ArrayList<Ground>();
 
 //Iterator<Monster> monsterItr = monsters.iterator();
 
@@ -39,6 +43,9 @@ new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 2
 void setup(){
   //frameRate(90);
   flashlightMask = loadImage("FlashlightMask.png");
+  groundTile = loadImage("ground.png");
+  groundTiles.add(new Ground(student));
+ 
   imageMode(CENTER);
   size(1500,800);
   textSize(24);
