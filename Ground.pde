@@ -21,7 +21,8 @@ class Ground{
   
   void checkVisibility(){
     if(x-750 > 1500){
-      x = -750;
+      //x = -750;
+      
     }
     if(x+750 < 0){
       x = 2250;
@@ -32,18 +33,7 @@ class Ground{
   void display(){
     if(directionToFollow.directionLeft == true) x -= directionToFollow.vx;
     if(directionToFollow.directionRight == true) x -= directionToFollow.vx;
-    //if(x-750 > 0 && !spawnLock){
-    //  requestSpawnL = true;
-    //  spawnLock = true;
-    //}
-    //if(x+750 < 1500 && !spawnLock){
-    //  requestSpawnR = true;
-    //  spawnLock = true;
-    //}
     checkVisibility();
-    //if(x-1500 > 1500) endL = true;
-    //if(x+1500 < 0) endR = true;
     image(groundTile,x,y);
   }
-  
 }
