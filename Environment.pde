@@ -1,25 +1,26 @@
 class Environment{
   
-  float environmentX, environmentY, x, y, halfWidthGround, halfHeightGround;
+  float x, y;
   
   Student directionToFollow;
   
   // Constructor
   Environment(Student newStudent){
     student = newStudent;
-    environmentX = 0;
-    environmentY = 0;
     x = 750;
-    y = 737.5;
-    halfWidthGround = x/2;
-    halfHeightGround = y/2;
+    y = 400;
   }
   
   // Functions
   
   void display(){
-    if(student.directionLeft == true) x -= student.vx;
-    if(student.directionRight == true) y -= student.vx;
+    if(student.directionLeft == true) x -= (student.vx * 0.5);
+    if(student.directionRight == true) x -= (student.vx * 0.5);
+    
+    // Scenery
+    for(Scenery scene : sceneryTiles){
+      scene.display();
+    }
     
     // Ground
     for(Ground tile : groundTiles){

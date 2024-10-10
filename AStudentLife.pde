@@ -6,6 +6,7 @@ import java.util.ListIterator;
 // Global world variables
 PImage flashlightMask;
 PImage groundTile;
+PImage scenery;
 
 float GRAVITY = 0.3;
 float FRICTION = 0.96;
@@ -35,6 +36,7 @@ Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
 Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student), new Ground(2250, student)};
+Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student), new Scenery(2250, student)};
 Environment environment = new Environment(student);
 
 //ArrayList<Ground> groundTiles = new ArrayList<Ground>();
@@ -49,6 +51,7 @@ void setup(){
   //frameRate(90);
   flashlightMask = loadImage("FlashlightMask.png");
   groundTile = loadImage("ground.png");
+  scenery = loadImage("scenery.png");
   //groundTiles.add(new Ground(750, student));
   //groundTiles.add(new Ground(2250, student));
  

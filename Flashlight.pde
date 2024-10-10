@@ -32,11 +32,11 @@ class Flashlight{
       background(0);
     }
     else{
-      noFill();
-      strokeWeight(1);
-      stroke(255,75,75);
+      //noFill();
+      //strokeWeight(1);
+      //stroke(255,75,75);
       movementLogic();
-      circle(x, y, w);
+      //circle(x, y, w);
       image(flashlightMask, mouseX, mouseY);
     }
   }
