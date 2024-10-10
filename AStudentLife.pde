@@ -15,6 +15,8 @@ float JUMP_SPEED = -10;
 int frames = 24;
 int monstersAmount = 0;
 
+float GLOBAL_WORLD_COORDINATE = 0;
+
 boolean timeLock = false;
 int timeWhenLocked = 0;
   
@@ -24,6 +26,7 @@ boolean up = false;
 boolean down = false;
 boolean space = false;
 boolean mouse = false;
+boolean GLOBAL_WALL = false;
 
 int spawnTime = 0;
 int monsterSpawnRate = 80;
@@ -32,7 +35,8 @@ Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
 Environment environment = new Environment(student);
-ArrayList<Ground> groundTiles = new ArrayList<Ground>();
+
+//ArrayList<Ground> groundTiles = new ArrayList<Ground>();
 
 //Iterator<Monster> monsterItr = monsters.iterator();
 
@@ -44,7 +48,8 @@ void setup(){
   //frameRate(90);
   flashlightMask = loadImage("FlashlightMask.png");
   groundTile = loadImage("ground.png");
-  groundTiles.add(new Ground(student));
+  //groundTiles.add(new Ground(750, student));
+  //groundTiles.add(new Ground(2250, student));
  
   imageMode(CENTER);
   size(1500,800);
@@ -57,6 +62,9 @@ void setup(){
 }
 
 void draw(){
+  if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
+  if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
+  
   if(spawnTime % monsterSpawnRate == 0 && !timeLock && spawnTime != 0){
     timeLock = true;
     timeWhenLocked = spawnTime;
@@ -124,9 +132,11 @@ void displayPositionData(){
   String s = "\nvx: "+student.vx+" vy: "+student.vy + "\ncollisionSide: "+student.collisionSide;
   String s2 = "\nHealth: " + student.getHealth() + "\nMonsters: " + monstersAmount + "  Seconds: " + second();
   String direction = "\nLeft: " + student.directionLeft + "\nRight: " + student.directionRight;
+  String global_coord = "\nGlobal world coordinate: " + GLOBAL_WORLD_COORDINATE;
   text(s, 50, 80);
   text(s2, 50, 140);
   text(direction, 50, 200);
+  text(global_coord, 50, 250);
 }
 
 void keyPressed() {

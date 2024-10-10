@@ -1,7 +1,7 @@
 class Environment{
   
   float environmentX, environmentY, x, y, halfWidthGround, halfHeightGround;
-  boolean spawnL, spawnR;
+  Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student), new Ground(2250, student)};
   
   Student directionToFollow;
   
@@ -14,8 +14,6 @@ class Environment{
     y = 737.5;
     halfWidthGround = x/2;
     halfHeightGround = y/2;
-    spawnL = false;
-    spawnR = false;
   }
   
   // Functions
@@ -25,35 +23,6 @@ class Environment{
     if(student.directionRight == true) y -= student.vx;
     
     // Ground
-    //if(groundTiles.isEmpty()) groundTiles.add(new Ground(student));
-      
-    //ListIterator<Ground> listIterator = groundTiles.listIterator();
-    //while (listIterator.hasNext()) {
-    //    Ground tile = listIterator.next();
-    //    if (tile.x-tile.halfWidth == 200) {
-    //        listIterator.add(new Ground(tile.x-750,student));
-    //    }
-    //}
-    
-    // Add ground if needed
-    if(spawnL){
-      groundTiles.add(new Ground(750-1500, student));
-      spawnL = false;
-    }
-    
-    // Remove ground tile if it is not visible
-    
-    //for (Iterator<Ground> tileItr = groundTiles.iterator(); tileItr.hasNext();) {
-    //Ground tileToCheck = tileItr.next();
-    //if(tileToCheck.requestSpawnL || tileToCheck.requestSpawnR){
-    //  if(tileToCheck.requestSpawnL) spawnL = true;
-    //  if(tileToCheck.requestSpawnR) spawnR = true;
-    //}
-    //if(!tileToCheck.isVisible) {  
-    //    tileItr.remove();
-    //  }
-    //}
-    
     for(Ground tile : groundTiles){
       tile.display();
     }
