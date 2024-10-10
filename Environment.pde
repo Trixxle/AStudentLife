@@ -1,7 +1,6 @@
 class Environment{
   
   float environmentX, environmentY, x, y, halfWidthGround, halfHeightGround;
-  Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student), new Ground(2250, student)};
   
   Student directionToFollow;
   

@@ -1,5 +1,5 @@
 class Ground{
-  float x, y, halfHeight, halfWidth;
+  float x, y;
   Student directionToFollow;
   
   // Constructor
@@ -7,25 +7,45 @@ class Ground{
     directionToFollow = newStudent;
     x = newX;
     y = 800-62.5;
-    halfWidth = x/2;
-    halfHeight = y/2;
   }
   
   Ground(Student newStudent){
     directionToFollow = newStudent;
     x = 750;
     y = 800-62.5;
-    halfWidth = x/2;
-    halfHeight = y/2;
+
   }
   
   void checkVisibility(){
     if(x-750 > 1500){
-      //x = -750;
-      
+      float previous = 999999;
+      float distance = 0;
+      int index = 0;
+      int closest = 0;
+      for(Ground tile : groundTiles){
+        distance = abs(0-tile.x);
+        if(distance < previous){
+          previous = distance;
+          closest = index;
+        }
+        ++index;
+      }
+      x = groundTiles[closest].x-750;   
     }
     if(x+750 < 0){
-      x = 2250;
+      float previous = 999999;
+      float distance = 0;
+      int index = 0;
+      int closest = 0;
+      for(Ground tile : groundTiles){
+        distance = abs(1500-tile.x);
+        if(distance < previous){
+          previous = distance;
+          closest = index;
+        }
+        ++index;
+      }
+      x = groundTiles[closest].x + 1500;
     }
   }
   

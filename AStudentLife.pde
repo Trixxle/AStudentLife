@@ -34,6 +34,7 @@ int monsterSpawnRate = 80;
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
+Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student), new Ground(2250, student)};
 Environment environment = new Environment(student);
 
 //ArrayList<Ground> groundTiles = new ArrayList<Ground>();
