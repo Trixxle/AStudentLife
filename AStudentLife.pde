@@ -8,6 +8,7 @@ color DARK_GREY = color(20,20,20);
 color BRICK_BROWN = color(67,51,40);
 color WHITE = color(255,255,255);
 color DARK_BLUE = color(39,73,95);
+color PURPLE_NIGHT = color(22,12,41);
 
 // Global world variables
 PImage flashlightMask;
@@ -35,7 +36,7 @@ boolean GLOBAL_WALL = false;
 boolean timeLock = false;
 float timeWhenLocked = 0;
 float spawnTime = 0;
-float monsterSpawnRate = 1;
+float monsterSpawnRate = 501;
 
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
@@ -78,8 +79,8 @@ void draw(){
     timeLock = true;
     timeWhenLocked = spawnTime;
     //monsters[monstersAmount] = new Monster(student);
-    //monsters.add(new Monster(student, flashlight));
-    //++monstersAmount;
+    monsters.add(new Monster(student, flashlight));
+    ++monstersAmount;
   }
     
   if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
@@ -107,13 +108,13 @@ void draw(){
   student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
   // GAME OVER
-  if(student.isHealthEmpty()){
+  if(student.isHealthEmpty() && monsterSpawnRate == 0){
     exit();
   }
         
-  //flashlight.display();
+  flashlight.display();
   
-  displayPositionData();
+  //displayPositionData();
     
   displayPlayerHealth();
   
@@ -127,7 +128,7 @@ void draw(){
   }
   
   ++spawnTime;
-  if(spawnTime % 1001 == 0 && monsterSpawnRate > 0) monsterSpawnRate -= 50;
+  if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
 } //<>//
 
 void displayPlayerHealth(){
@@ -143,11 +144,13 @@ void displayPositionData(){
   String direction = "\nLeft: " + student.directionLeft + "\nRight: " + student.directionRight;
   String global_coord = "\nGlobal world coordinate: " + GLOBAL_WORLD_COORDINATE;
   String spawnTimeStr = "\nSpawn time: " + spawnTime;
+  String spawnRateStr = "\nSpawn rate: " + monsterSpawnRate;
   text(s, 50, 80);
   text(s2, 50, 140);
   text(direction, 50, 200);
   text(global_coord, 50, 250);
   text(spawnTimeStr, 50, 300);
+  text(spawnRateStr, 50,350);
 }
 
 void keyPressed() {

@@ -44,20 +44,26 @@ class Scenery{
   
   void buildings(){
     fill(DARK_GREY);
-    rect(x, 175, 200, 500);
+    rect(x,175,200,500);
+    rect(x+250,325,200,350);
     fill(DARK_BLUE);
-    for(int i = 200; i < 600; i += 50){
-      for(int j = 20; i <= 180; i += 45){
-        square(x+j, 200, 25);
+    for(int i = 200; i < 650; i += 50){
+      for(int j = 20; j <= 180; j += 45){
+        square(x+j, i, 25);
       }
     }
   }
   
+  void sky(){
+    background(PURPLE_NIGHT);
+  }
+  
   void display(){
-    if(directionToFollow.directionLeft == true) x -= (directionToFollow.vx * 0.5);
-    if(directionToFollow.directionRight == true) x -= (directionToFollow.vx * 0.5);
+    if(directionToFollow.directionLeft == true) x -= (directionToFollow.vx * 0.3);
+    if(directionToFollow.directionRight == true) x -= (directionToFollow.vx * 0.3);
     checkVisibility();
     //image(groundTile,x,y);
+    sky();
     buildings();
   }
 }

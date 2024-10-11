@@ -47,7 +47,9 @@ class Monster {
     
     //position.x = 50;
     //position.y = GROUND_LEVEL  - size/2;
-    spawn(target.x + random(-200, 600), target.y - random(0, 100));
+    float leftOrRight = random(-1,1);
+    if(leftOrRight < 0) spawn(target.x + random(100, 600), target.y - random(0, 150));
+    else spawn(target.x + random(-600, -100), target.y - random(50, 150));
   }
 
   // Functions
