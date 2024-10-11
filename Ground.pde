@@ -9,15 +9,8 @@ class Ground{
     y = 800-62.5;
   }
   
-  Ground(Student newStudent){
-    directionToFollow = newStudent;
-    x = 750;
-    y = 800-62.5;
-
-  }
-  
   void checkVisibility(){
-    if(x-750 > 1500){
+    if(x-750 >= 1500){
       float previous = 999999;
       float distance = 0;
       int index = 0;
@@ -30,9 +23,9 @@ class Ground{
         }
         ++index;
       }
-      x = groundTiles[closest].x-750;   
+      x = groundTiles[closest].x-1498;   
     }
-    if(x+750 < 0){
+    if(x+750 <= 0){
       float previous = 999999;
       float distance = 0;
       int index = 0;
@@ -45,7 +38,7 @@ class Ground{
         }
         ++index;
       }
-      x = groundTiles[closest].x + 1500;
+      x = groundTiles[closest].x + 1495;
     }
   }
   

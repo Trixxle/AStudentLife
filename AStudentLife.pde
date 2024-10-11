@@ -3,10 +3,16 @@ import java.util.ListIterator;
 
 // Colors for quick color usage
 
+color LIGHT_GREY = color(50,50,50);
+color DARK_GREY = color(20,20,20);
+color BRICK_BROWN = color(67,51,40);
+color WHITE = color(255,255,255);
+color DARK_BLUE = color(39,73,95);
+
 // Global world variables
 PImage flashlightMask;
 PImage groundTile;
-PImage scenery;
+PImage sceneryTile;
 
 float GRAVITY = 0.3;
 float FRICTION = 0.96;
@@ -17,9 +23,6 @@ int frames = 24;
 int monstersAmount = 0;
 
 float GLOBAL_WORLD_COORDINATE = 0;
-
-boolean timeLock = false;
-int timeWhenLocked = 0;
   
 boolean left = false;
 boolean right = false;
@@ -29,14 +32,16 @@ boolean space = false;
 boolean mouse = false;
 boolean GLOBAL_WALL = false;
 
-int spawnTime = 0;
-int monsterSpawnRate = 80;
+boolean timeLock = false;
+float timeWhenLocked = 0;
+float spawnTime = 0;
+float monsterSpawnRate = 1;
 
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
-Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student), new Ground(2250, student)};
-Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student), new Scenery(2250, student)};
+Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student)};//, new Ground(2250, student)};
+Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student)};//, new Scenery(2250, student)};
 Environment environment = new Environment(student);
 
 //ArrayList<Ground> groundTiles = new ArrayList<Ground>();
@@ -51,7 +56,7 @@ void setup(){
   //frameRate(90);
   flashlightMask = loadImage("FlashlightMask.png");
   groundTile = loadImage("ground.png");
-  scenery = loadImage("scenery.png");
+  sceneryTile = loadImage("scenery.png");
   //groundTiles.add(new Ground(750, student));
   //groundTiles.add(new Ground(2250, student));
  
@@ -73,12 +78,10 @@ void draw(){
     timeLock = true;
     timeWhenLocked = spawnTime;
     //monsters[monstersAmount] = new Monster(student);
-    monsters.add(new Monster(student, flashlight));
-    ++monstersAmount;
+    //monsters.add(new Monster(student, flashlight));
+    //++monstersAmount;
   }
-  
-  ++spawnTime;
-  
+    
   if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
   
   student.debugging = true;
@@ -108,7 +111,7 @@ void draw(){
     exit();
   }
         
-  flashlight.display();
+  //flashlight.display();
   
   displayPositionData();
     
@@ -122,8 +125,10 @@ void draw(){
         --monstersAmount;
     }
   }
-  monsterSpawnRate *= 1.005; //<>//
-}
+  
+  ++spawnTime;
+  if(spawnTime % 1001 == 0 && monsterSpawnRate > 0) monsterSpawnRate -= 50;
+} //<>//
 
 void displayPlayerHealth(){
   noStroke();
@@ -137,10 +142,12 @@ void displayPositionData(){
   String s2 = "\nHealth: " + student.getHealth() + "\nMonsters: " + monstersAmount + "  Seconds: " + second();
   String direction = "\nLeft: " + student.directionLeft + "\nRight: " + student.directionRight;
   String global_coord = "\nGlobal world coordinate: " + GLOBAL_WORLD_COORDINATE;
+  String spawnTimeStr = "\nSpawn time: " + spawnTime;
   text(s, 50, 80);
   text(s2, 50, 140);
   text(direction, 50, 200);
   text(global_coord, 50, 250);
+  text(spawnTimeStr, 50, 300);
 }
 
 void keyPressed() {
