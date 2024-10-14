@@ -42,20 +42,40 @@ class Scenery{
     }
   }
   
-  void buildings(){
-    fill(DARK_GREY);
-    rect(x,175,200,500);
-    rect(x+250,325,200,350);
+  void drawWindows(int xLineStart, int xLineEnd, int yLineStart, int yLineEnd){
     fill(DARK_BLUE);
-    for(int i = 200; i < 650; i += 50){
-      for(int j = 20; j <= 180; j += 45){
+    for(int i = yLineStart; i < yLineEnd; i += 50){
+      for(int j = xLineStart; j <= xLineEnd; j += 45){
         square(x+j, i, 25);
       }
     }
   }
   
-  void sky(){
-    background(PURPLE_NIGHT);
+  void buildings(){
+    fill(DARK_GREY);
+    rect(x,175,200,500);
+    fill(DARK_BLUE);
+    drawWindows(20, 180, 200, 650);
+    
+    fill(DARK_GREY);
+    rect(x+200,325,200,350);
+    drawWindows(220, 380, 350, 650);
+    
+    fill(DARK_GREY);
+    rect(x-200,275,200,400);
+    drawWindows(-170, -10, 300, 650);
+    
+    fill(DARK_GREY);
+    rect(x-350,100,150,600);
+    drawWindows(-330, -200, 120, 650);
+    
+    fill(DARK_GREY);
+    rect(x-550,270,200,600);
+    drawWindows(-520, -360, 300, 650);
+    
+    fill(DARK_GREY);
+    rect(x+550,250,200,600);
+    drawWindows(570, 730, 270, 650);
   }
   
   void display(){
@@ -63,7 +83,6 @@ class Scenery{
     if(directionToFollow.directionRight == true) x -= (directionToFollow.vx * 0.3);
     checkVisibility();
     //image(groundTile,x,y);
-    sky();
     buildings();
   }
 }

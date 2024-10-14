@@ -9,6 +9,7 @@ color BRICK_BROWN = color(67,51,40);
 color WHITE = color(255,255,255);
 color DARK_BLUE = color(39,73,95);
 color PURPLE_NIGHT = color(22,12,41);
+color MOON_COLOR = color(255, 228, 173);
 
 // Global world variables
 PImage flashlightMask;
@@ -41,8 +42,8 @@ float monsterSpawnRate = 501;
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 Flashlight flashlight = new Flashlight();
-Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student)};//, new Ground(2250, student)};
-Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student)};//, new Scenery(2250, student)};
+Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student)};
+Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student)};
 Environment environment = new Environment(student);
 
 //ArrayList<Ground> groundTiles = new ArrayList<Ground>();
@@ -79,8 +80,8 @@ void draw(){
     timeLock = true;
     timeWhenLocked = spawnTime;
     //monsters[monstersAmount] = new Monster(student);
-    monsters.add(new Monster(student, flashlight));
-    ++monstersAmount;
+   // monsters.add(new Monster(student, flashlight));
+    //++monstersAmount;
   }
     
   if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
@@ -108,15 +109,17 @@ void draw(){
   student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
   // GAME OVER
-  if(student.isHealthEmpty() && monsterSpawnRate == 0){
+  if(student.isHealthEmpty() ){//&& monsterSpawnRate == 0){
     exit();
   }
         
-  flashlight.display();
+  //flashlight.display();
   
   //displayPositionData();
     
   displayPlayerHealth();
+  
+  displayScore();
   
   // Remove Dead Monsters
   for (Iterator<Monster> monsterItr = monsters.iterator(); monsterItr.hasNext();) {
@@ -130,6 +133,12 @@ void draw(){
   ++spawnTime;
   if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
 } //<>//
+
+void displayScore(){
+  fill(255,255,255);
+  String playerScore = "\nScore: " + spawnTime;
+  text(playerScore,50,100);
+}
 
 void displayPlayerHealth(){
   noStroke();

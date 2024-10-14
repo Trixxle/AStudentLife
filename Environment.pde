@@ -17,6 +17,11 @@ class Environment{
     if(student.directionLeft == true) x -= (student.vx * 0.5);
     if(student.directionRight == true) x -= (student.vx * 0.5);
     
+    //Sky
+    background(PURPLE_NIGHT);
+    
+    // Moon
+
     // Scenery
     for(Scenery scene : sceneryTiles){
       scene.display();
