@@ -13,6 +13,12 @@ class Environment{
   
   // Functions
   
+  void displayMoon(){
+    noStroke();
+    fill(MOON_COLOR);
+    circle(200,120,150);
+  }
+  
   void display(){
     if(student.directionLeft == true) x -= (student.vx * 0.5);
     if(student.directionRight == true) x -= (student.vx * 0.5);
@@ -21,6 +27,7 @@ class Environment{
     background(PURPLE_NIGHT);
     
     // Moon
+    displayMoon();
 
     // Scenery
     for(Scenery scene : sceneryTiles){

@@ -51,8 +51,10 @@ Environment environment = new Environment(student);
 //Iterator<Monster> monsterItr = monsters.iterator();
 
 // Platforms
-Platform[] platforms = {new Platform(360, 550, 200, 25, "safe", student), new Platform(940, 550, 200, 25, "safe", student), new Platform(650, 450, 200, 25, "safe", student), new Platform(360, 350, 200, 25, "safe", student),
-new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 25, "safe", student), new Platform(1810, 550, 200, 25, "safe", student), new Platform(1520, 450, 200, 25, "safe", student)};
+//Platform[] platforms = {new Platform(360, 550, 200, 25, "safe", student), new Platform(940, 550, 200, 25, "safe", student), new Platform(650, 450, 200, 25, "safe", student), new Platform(360, 350, 200, 25, "safe", student),
+//new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 25, "safe", student), new Platform(1810, 550, 200, 25, "safe", student), new Platform(1520, 450, 200, 25, "safe", student)};
+
+ArrayList<Platform> platforms = new ArrayList<Platform>();
 
 void setup(){
   //frameRate(90);
@@ -65,6 +67,9 @@ void setup(){
   imageMode(CENTER);
   size(1500,800);
   textSize(24);
+    
+  //platforms.add(new Platform(360, 550, 200, 25, "safe", student));
+  spawnPlatforms();
   
   //spriteImages = new PImage[frames];
   //for(int i = 0; i < frames; ++i){
@@ -76,12 +81,14 @@ void draw(){
   if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
   if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
   
+  //if(student.closestPlatformDistance > 200) spawnPlatform();
+    
   if(spawnTime % monsterSpawnRate == 0 && !timeLock && spawnTime != 0){
     timeLock = true;
     timeWhenLocked = spawnTime;
     //monsters[monstersAmount] = new Monster(student);
-   // monsters.add(new Monster(student, flashlight));
-    //++monstersAmount;
+    monsters.add(new Monster(student, flashlight));
+    ++monstersAmount;
   }
     
   if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
@@ -115,7 +122,7 @@ void draw(){
         
   //flashlight.display();
   
-  //displayPositionData();
+  displayPositionData();
     
   displayPlayerHealth();
   
@@ -133,6 +140,14 @@ void draw(){
   ++spawnTime;
   if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
 } //<>//
+
+void spawnPlatforms(){
+  for(int y = 550; y <= 350; y -= 100){
+    for(int x = -10000; x < 10000; x += (int)(random(0, 2) * 290)){
+      platforms.add(new Platform(290 + x, y, 200, 25, "safe", student));
+    }
+  }
+}
 
 void displayScore(){
   fill(255,255,255);
@@ -154,12 +169,14 @@ void displayPositionData(){
   String global_coord = "\nGlobal world coordinate: " + GLOBAL_WORLD_COORDINATE;
   String spawnTimeStr = "\nSpawn time: " + spawnTime;
   String spawnRateStr = "\nSpawn rate: " + monsterSpawnRate;
+  String closestPlatformToStudent = "\nClosest platform to student distance: " + student.closestPlatformDistance;
   text(s, 50, 80);
   text(s2, 50, 140);
   text(direction, 50, 200);
   text(global_coord, 50, 250);
   text(spawnTimeStr, 50, 300);
   text(spawnRateStr, 50,350);
+  text(closestPlatformToStudent, 50,400);
 }
 
 void keyPressed() {

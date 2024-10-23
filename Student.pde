@@ -21,6 +21,8 @@ class Student {
   boolean directionLeft = false;
   boolean directionRight = false;
   
+  float closestPlatformDistance;
+  
   float w, h, x, y, vx, vy, accelerationX, accelerationY, speedLimit;
 
   // Constructors
