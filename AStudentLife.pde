@@ -10,6 +10,7 @@ color WHITE = color(255,255,255);
 color DARK_BLUE = color(39,73,95);
 color PURPLE_NIGHT = color(22,12,41);
 color MOON_COLOR = color(255, 228, 173);
+color RED = color(255,0,0);
 
 // Global world variables
 PImage flashlightMask;
@@ -23,8 +24,10 @@ float GROUND_LEVEL = 700.00;
 float JUMP_SPEED = -10;
 int frames = 24;
 int monstersAmount = 0;
+int playerScore = 0;
 
 float GLOBAL_WORLD_COORDINATE = 0;
+boolean MONSTER_IS_ATTACKING = false;
   
 boolean left = false;
 boolean right = false;
@@ -98,7 +101,7 @@ void draw(){
     monster.debugging = true;
   }
     
-  background(0);
+  //background(0);
   
   environment.display();
   
@@ -119,8 +122,10 @@ void draw(){
   if(student.isHealthEmpty() ){//&& monsterSpawnRate == 0){
     exit();
   }
-        
-  //flashlight.display();
+  
+  if(MONSTER_IS_ATTACKING) attackingOverlay();
+  
+  flashlight.display();
   
   displayPositionData();
     
@@ -134,6 +139,8 @@ void draw(){
     if(monsterDeadCheck.isDead) {
         monsterItr.remove();
         --monstersAmount;
+        ++playerScore;
+        MONSTER_IS_ATTACKING = false;
     }
   }
   
@@ -141,18 +148,24 @@ void draw(){
   if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
 } //<>//
 
+void attackingOverlay(){
+  noStroke();
+  fill(RED, 100);
+  rect(0,0,width, height);
+}
+
 void spawnPlatforms(){
-  for(int y = 550; y <= 350; y -= 100){
-    for(int x = -10000; x < 10000; x += (int)(random(0, 2) * 290)){
-      platforms.add(new Platform(290 + x, y, 200, 25, "safe", student));
+  for(float yLevel = 0; yLevel < 3; ++yLevel){
+    for(float xLevel = -100000; xLevel < 100000; xLevel += 290 + (int)(random(0, 2) * 290)){
+      platforms.add(new Platform(xLevel, 550 - 150 * yLevel, 200, 25, "safe", student));
     }
   }
 }
 
 void displayScore(){
   fill(255,255,255);
-  String playerScore = "\nScore: " + spawnTime;
-  text(playerScore,50,100);
+  String playerScoreStr = "\nScore: " + playerScore;
+  text(playerScoreStr,50,100);
 }
 
 void displayPlayerHealth(){
@@ -170,13 +183,13 @@ void displayPositionData(){
   String spawnTimeStr = "\nSpawn time: " + spawnTime;
   String spawnRateStr = "\nSpawn rate: " + monsterSpawnRate;
   String closestPlatformToStudent = "\nClosest platform to student distance: " + student.closestPlatformDistance;
-  text(s, 50, 80);
-  text(s2, 50, 140);
-  text(direction, 50, 200);
-  text(global_coord, 50, 250);
-  text(spawnTimeStr, 50, 300);
-  text(spawnRateStr, 50,350);
-  text(closestPlatformToStudent, 50,400);
+  text(s, 50, 120);
+  text(s2, 50, 200);
+  text(direction, 50, 250);
+  text(global_coord, 50, 300);
+  text(spawnTimeStr, 50, 350);
+  text(spawnRateStr, 50, 400);
+  text(closestPlatformToStudent, 50, 450);
 }
 
 void keyPressed() {

@@ -11,7 +11,7 @@ class Platform{
     h = newH;
     x = newX;
     y = newY;
-    fillColor = color(255, 255 ,255);
+    fillColor = color(LIGHT_GREY);
     typeof = newTypeof;
     directionToFollow = newStudent;
     

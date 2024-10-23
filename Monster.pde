@@ -89,31 +89,37 @@ class Monster {
         if(dy > 0){
           target.removeHealth(0.2);
           attacking = true;
+          MONSTER_IS_ATTACKING = true;
         }
         if(dy < 0){
           target.removeHealth(0.2);
           attacking = true;
+          MONSTER_IS_ATTACKING = true;
         }
       }
       else{
         if(dx > 0){
           target.removeHealth(0.2);
           attacking = true;
+          MONSTER_IS_ATTACKING = true;
         }
         if(dx < 0){
           target.removeHealth(0.2);
           attacking = true;
+          MONSTER_IS_ATTACKING = true;
         }
       }
     }
     else{
       // No collision on Y
       attacking = false;
+      MONSTER_IS_ATTACKING = false;
     }
   }
   else{
     // No collision on X
     attacking = false;
+    MONSTER_IS_ATTACKING = false;
   }
 }
 

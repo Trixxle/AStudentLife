@@ -95,7 +95,7 @@ String platformCollision(Student r1, Platform r2){
   return "";
 }
 
-Platform closestPlatform(Student r1, ArrayList<Platform> platforms){//Platform[] plaforms){
+Platform closestPlatform(Student r1, ArrayList<Platform> platforms){ //<>//
   int i = 0;
   int closest = 0;
   float distanceX = 0; 
@@ -112,14 +112,13 @@ Platform closestPlatform(Student r1, ArrayList<Platform> platforms){//Platform[]
       }
       ++i;
     }
+  
+   r1.closestPlatformDistance = previousDistance;
     
-    r1.closestPlatformDistance = previousDistance;
-    
-   //return platforms[closest];
    return platforms.get(closest);
 }
 
-Platform closestPlatform(Monster r1, ArrayList<Platform> platforms){//Platform[] plaforms){
+Platform closestPlatform(Monster r1, ArrayList<Platform> platforms){
   int i = 0;
   int closest = 0;
   float distanceX = 0; 
@@ -136,6 +135,5 @@ Platform closestPlatform(Monster r1, ArrayList<Platform> platforms){//Platform[]
     }
     ++i;
   }
-  //return platforms[closest];
   return platforms.get(closest);
 }
