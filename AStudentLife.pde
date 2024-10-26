@@ -72,10 +72,12 @@ void setup(){
   size(1500,800);
   textSize(24);
   
-  weather = new Weather("https://weerlive.nl/api/weerlive_api_v2.php?key=demo&locatie=Amsterdam");
+  weather = new Weather("https://weerlive.nl/api/weerlive_api_v2.php?key=c10ebe3ca6&locatie=Amsterdam");
     
   //platforms.add(new Platform(360, 550, 200, 25, "safe", student));
   spawnPlatforms();
+  
+  student.setGender(weather.weatherState);
   
   //spriteImages = new PImage[frames];
   //for(int i = 0; i < frames; ++i){

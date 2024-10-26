@@ -53,6 +53,39 @@ class Student {
 
   // Functions
   
+  // Sets the gender of the student to male if any of the weather conditions in the function are met.
+  // If these are not met the student is female.
+  void setGender(String currentWeather){
+    switch(currentWeather){
+      case "zonnig":
+        gender = false;
+        break;
+      case "regen":
+        gender = false;
+        break;
+      case "hagel":
+        gender = false;
+        break;
+      case "sneeuw":
+        gender = false;
+        break;
+      case "lichtbewolkt":
+        gender = false;
+        break;
+      case "halfbewolkt_regen":
+        gender = false;
+        break;
+      case "nachtmist":
+        gender = false;
+        break;
+      case "nachtbewolkt":
+        gender = false;
+        break;
+      default:
+        gender = true;
+    }
+  }
+  
   void spawn(float newX, float newY) {
     x = newX;
     y = newY;
