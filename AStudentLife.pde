@@ -124,8 +124,13 @@ void draw(){
   student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
   // GAME OVER
-  if(student.isHealthEmpty() ){//&& monsterSpawnRate == 0){
-    exit();
+  if(student.isHealthEmpty() && playerScore > 40){
+    gameOver();
+  }
+  
+  // GAME WON
+  if(student.isHealthEmpty() && playerScore <= 40){
+    
   }
   
   if(MONSTER_IS_ATTACKING) attackingOverlay();
@@ -152,6 +157,15 @@ void draw(){
   ++spawnTime;
   if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
 } //<>//
+
+void gameOver(){
+  //int pressedKey;
+  background(0);
+  text("You lost you silly billy!", width/2, height/2);
+  while((keyCode != 'g')){
+    //pressedKey = keyCode;
+  }
+}
 
 void attackingOverlay(){
   noStroke();
