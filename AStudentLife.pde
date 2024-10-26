@@ -48,6 +48,7 @@ Flashlight flashlight = new Flashlight();
 Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student)};
 Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student)};
 Environment environment = new Environment(student);
+Weather weather;
 
 //ArrayList<Ground> groundTiles = new ArrayList<Ground>();
 
@@ -70,6 +71,8 @@ void setup(){
   imageMode(CENTER);
   size(1500,800);
   textSize(24);
+  
+  weather = new Weather("https://weerlive.nl/api/weerlive_api_v2.php?key=demo&locatie=Amsterdam");
     
   //platforms.add(new Platform(360, 550, 200, 25, "safe", student));
   spawnPlatforms();
@@ -127,7 +130,7 @@ void draw(){
   
   flashlight.display();
   
-  displayPositionData();
+  //displayPositionData();
     
   displayPlayerHealth();
   
