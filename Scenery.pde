@@ -82,7 +82,6 @@ class Scenery{
     if(directionToFollow.directionLeft == true) x -= (directionToFollow.vx * 0.3);
     if(directionToFollow.directionRight == true) x -= (directionToFollow.vx * 0.3);
     checkVisibility();
-    //image(groundTile,x,y);
     buildings();
   }
 }

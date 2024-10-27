@@ -38,6 +38,7 @@ boolean mouse = false;
 boolean GLOBAL_WALL = false;
 boolean restartGame = false;
 boolean gameOver = false;
+boolean firstGame = true;
 
 boolean timeLock = false;
 float timeWhenLocked = 0;
@@ -93,16 +94,16 @@ void draw(){
     fill(WHITE);
     text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
   }
+  if(firstGame){
+    
+  }
   else{
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
-  
-    //if(student.closestPlatformDistance > 200) spawnPlatform();
-    
+      
     if(spawnTime % monsterSpawnRate == 0 && !timeLock && spawnTime != 0){
       timeLock = true;
       timeWhenLocked = spawnTime;
-      //monsters[monstersAmount] = new Monster(student);
       monsters.add(new Monster(student, flashlight));
       ++monstersAmount;
     }
@@ -113,9 +114,7 @@ void draw(){
     for(Monster monster : monsters){
       monster.debugging = true;
     }
-    
-    //background(0);
-  
+      
     environment.display();
   
     student.display();

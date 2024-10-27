@@ -235,7 +235,7 @@ class Monster {
       vx = -1 + personalSpeedDeviation; // Difference in speed between Monster and Player is 1
     }
     
-    // With jumping implemented this is not requiredaaaaaaaaaaa
+    // With jumping implemented this is not required
     //if(vy < -speedLimit) vy = -speedLimit;
     
     // Correct minimum speeds
@@ -263,7 +263,6 @@ class Monster {
       noFill();
       stroke( attacking ? color( 255, 255, 0 ) : color(0, 255, 255) );
       strokeWeight( attacking ? 2 : 1 );
-      //circle( position.x, position.y, size );
       rect(x,y,w,h);
     }
     movementLogic();
