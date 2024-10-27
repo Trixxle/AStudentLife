@@ -37,6 +37,7 @@ boolean space = false;
 boolean mouse = false;
 boolean GLOBAL_WALL = false;
 boolean restartGame = false;
+boolean gameOver = false;
 
 boolean timeLock = false;
 float timeWhenLocked = 0;
@@ -87,76 +88,83 @@ void setup(){
 }
 
 void draw(){
-  if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
-  if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
+  if(!gameOver){
+    if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
+    if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
   
-  //if(student.closestPlatformDistance > 200) spawnPlatform();
+    //if(student.closestPlatformDistance > 200) spawnPlatform();
     
-  if(spawnTime % monsterSpawnRate == 0 && !timeLock && spawnTime != 0){
-    timeLock = true;
-    timeWhenLocked = spawnTime;
-    //monsters[monstersAmount] = new Monster(student);
-    monsters.add(new Monster(student, flashlight));
-    ++monstersAmount;
-  }
-    
-  if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
-  
-  student.debugging = true;
-  for(Monster monster : monsters){
-    monster.debugging = true;
-  }
-    
-  //background(0);
-  
-  environment.display();
-  
-  student.display();
- 
-  for(Monster monster : monsters){
-    monster.collisionSide = platformCollision(monster, closestPlatform(monster, platforms));
-    monster.display();
-  }
-  
-  for(Platform platform : platforms){
-    platform.display();
-  }
-  
-  student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
-
-  // GAME OVER
-  if(student.isHealthEmpty() && playerScore > 40){
-    gameOver();
-  }
-  
-  // GAME WON
-  if(student.isHealthEmpty() && playerScore <= 40){
-    
-  }
-  
-  if(MONSTER_IS_ATTACKING) attackingOverlay();
-  
-  flashlight.display();
-  
-  //displayPositionData();
-    
-  displayPlayerHealth();
-  
-  displayScore();
-  
-  // Remove Dead Monsters
-  for (Iterator<Monster> monsterItr = monsters.iterator(); monsterItr.hasNext();) {
-    Monster monsterDeadCheck = monsterItr.next();
-    if(monsterDeadCheck.isDead) {
-        monsterItr.remove();
-        --monstersAmount;
-        playerScore += 100 + (playerScore * 0.1);
-        MONSTER_IS_ATTACKING = false;
+    if(spawnTime % monsterSpawnRate == 0 && !timeLock && spawnTime != 0){
+      timeLock = true;
+      timeWhenLocked = spawnTime;
+      //monsters[monstersAmount] = new Monster(student);
+      monsters.add(new Monster(student, flashlight));
+      ++monstersAmount;
     }
-  }
+    
+    if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
   
-  ++spawnTime;
-  if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
+    student.debugging = true;
+    for(Monster monster : monsters){
+      monster.debugging = true;
+    }
+    
+    //background(0);
+  
+    environment.display();
+  
+    student.display();
+ 
+    for(Monster monster : monsters){
+      monster.collisionSide = platformCollision(monster, closestPlatform(monster, platforms));
+      monster.display();
+    }
+  
+    for(Platform platform : platforms){
+      platform.display();
+    }
+  
+    student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
+
+    // GAME OVER
+    if(student.isHealthEmpty() && playerScore > 40){
+      gameOver();
+    }
+  
+    // GAME WON
+    if(student.isHealthEmpty() && playerScore <= 40){
+    
+    }
+  
+    if(MONSTER_IS_ATTACKING) attackingOverlay();
+  
+    flashlight.display();
+  
+    //displayPositionData();
+    
+    displayPlayerHealth();
+  
+    displayScore();
+  
+    // Remove Dead Monsters
+    for (Iterator<Monster> monsterItr = monsters.iterator(); monsterItr.hasNext();) {
+      Monster monsterDeadCheck = monsterItr.next();
+      if(monsterDeadCheck.isDead) {
+          monsterItr.remove();
+          --monstersAmount;
+          playerScore += 100 + (playerScore * 0.1);
+          MONSTER_IS_ATTACKING = false;
+      }
+    }
+  
+    ++spawnTime;
+    if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
+  }
+  else{
+    background(0);
+    fill(WHITE);
+    text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
+  }
 } //<>//
 
 void resetGame(){
@@ -172,16 +180,12 @@ void resetGame(){
  platforms.clear();
  monsters.clear();
  spawnPlatforms();
+ MONSTER_IS_ATTACKING = false;
+ gameOver = false;
 }
 
 void gameOver(){
-  background(0);
-  while(!restartGame){
-    text("You lost you silly billy!", width/2, height/2);
-  }
-  resetGame();
-  //while((keyCode != 'g')){
-  //}
+  gameOver = true;
 }
 
 void attackingOverlay(){
@@ -199,7 +203,7 @@ void spawnPlatforms(){
 }
 
 void displayScore(){
-  fill(255,255,255);
+  fill(WHITE);
   String playerScoreStr = "\nScore: " + playerScore;
   text(playerScoreStr,50,100);
 }
@@ -211,7 +215,7 @@ void displayPlayerHealth(){
 }
 
 void displayPositionData(){
-  fill(255, 255, 255);
+  fill(WHITE);
   String s = "\nvx: "+student.vx+" vy: "+student.vy + "\ncollisionSide: "+student.collisionSide;
   String s2 = "\nHealth: " + student.getHealth() + "\nMonsters: " + monstersAmount + "  Seconds: " + second();
   String direction = "\nLeft: " + student.directionLeft + "\nRight: " + student.directionRight;
@@ -245,8 +249,8 @@ void keyPressed() {
     case 32: // Space
       up = true;
       break;
-    case 71:
-      restartGame = true;
+    case 82: // R
+      if(gameOver) resetGame();
       break;
   }
 }
