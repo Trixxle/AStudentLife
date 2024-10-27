@@ -54,23 +54,13 @@ Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student)}
 Environment environment = new Environment(student);
 Weather weather;
 
-//ArrayList<Ground> groundTiles = new ArrayList<Ground>();
-
-//Iterator<Monster> monsterItr = monsters.iterator();
-
-// Platforms
-//Platform[] platforms = {new Platform(360, 550, 200, 25, "safe", student), new Platform(940, 550, 200, 25, "safe", student), new Platform(650, 450, 200, 25, "safe", student), new Platform(360, 350, 200, 25, "safe", student),
-//new Platform(940, 350, 200, 25, "safe", student), new Platform(1230, 550, 200, 25, "safe", student), new Platform(1810, 550, 200, 25, "safe", student), new Platform(1520, 450, 200, 25, "safe", student)};
-
 ArrayList<Platform> platforms = new ArrayList<Platform>();
 
 void setup(){
-  //frameRate(90);
+  //frameRate(144);
   flashlightMask = loadImage("FlashlightMask.png");
   groundTile = loadImage("ground.png");
   sceneryTile = loadImage("scenery.png");
-  //groundTiles.add(new Ground(750, student));
-  //groundTiles.add(new Ground(2250, student));
  
   imageMode(CENTER);
   size(1500,800);
@@ -78,7 +68,6 @@ void setup(){
   
   weather = new Weather("https://weerlive.nl/api/weerlive_api_v2.php?key=c10ebe3ca6&locatie=Enschede");
     
-  //platforms.add(new Platform(360, 550, 200, 25, "safe", student));
   spawnPlatforms();
   
   student.setGender(weather.weatherState);
