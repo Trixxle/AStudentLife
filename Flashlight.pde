@@ -23,8 +23,8 @@ class Flashlight{
   }
   
   void movementLogic(){
-    x = mouseX;
-    y = mouseY;
+    x = constrain(mouseX,0,width);
+    y = constrain(mouseY,0,height);
   }
   
   void display(){
@@ -32,15 +32,8 @@ class Flashlight{
       background(0);
     }
     else{
-      //noFill();
-      //strokeWeight(1);
-      //stroke(255,75,75);
       movementLogic();
-      //circle(x, y, w);
-      image(flashlightMask, mouseX, mouseY);
+      image(flashlightMask, x, y);
     }
-  }
-  
-  //Accessors
- 
+  } 
 }

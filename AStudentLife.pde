@@ -36,6 +36,7 @@ boolean down = false;
 boolean space = false;
 boolean mouse = false;
 boolean GLOBAL_WALL = false;
+boolean restartGame = false;
 
 boolean timeLock = false;
 float timeWhenLocked = 0;
@@ -149,7 +150,7 @@ void draw(){
     if(monsterDeadCheck.isDead) {
         monsterItr.remove();
         --monstersAmount;
-        ++playerScore;
+        playerScore += 100 + (playerScore * 0.1);
         MONSTER_IS_ATTACKING = false;
     }
   }
@@ -159,23 +160,28 @@ void draw(){
 } //<>//
 
 void resetGame(){
-  playerScore = 0;
-
+ playerScore = 0;
  monstersAmount = 0;
-
  timeLock = false;
  timeWhenLocked = 0;
  spawnTime = 0;
  monsterSpawnRate = 501;
+ student.x = 50;
+ student.y = GROUND_LEVEL;
+ student.health = 100.00;
+ platforms.clear();
+ monsters.clear();
+ spawnPlatforms();
 }
 
 void gameOver(){
-  //int pressedKey;
   background(0);
-  text("You lost you silly billy!", width/2, height/2);
-  while((keyCode != 'g')){
-    //pressedKey = keyCode;
+  while(!restartGame){
+    text("You lost you silly billy!", width/2, height/2);
   }
+  resetGame();
+  //while((keyCode != 'g')){
+  //}
 }
 
 void attackingOverlay(){
@@ -225,19 +231,22 @@ void displayPositionData(){
 void keyPressed() {
   switch(keyCode){
     case 65: // Left
-    left = true;
+      left = true;
       break;
     case 68: // Right
-    right = true;
+      right = true;
       break;
     case 87: // Up
-    up = true;
+      up = true;
       break;
     case 83: // down
-    down = true;
+      down = true;
       break;
     case 32: // Space
-    up = true;
+      up = true;
+      break;
+    case 71:
+      restartGame = true;
       break;
   }
 }
@@ -245,19 +254,19 @@ void keyPressed() {
 void keyReleased() {
   switch(keyCode){
     case 65: // Left
-    left = false;
+      left = false;
       break;
     case 68: // Right
-    right = false;
+      right = false;
       break;
     case 87: // Up
-    up = false;
+      up = false;
       break;
     case 83: // down
-    down = false;
+      down = false;
       break;
     case 32: // Space
-    up = false;
+      up = false;
       break;
   }
 }

@@ -259,7 +259,7 @@ class Monster {
   }
 
   void display() {
-    if (debugging) {
+    if(debugging) {
       noFill();
       stroke( attacking ? color( 255, 255, 0 ) : color(0, 255, 255) );
       strokeWeight( attacking ? 2 : 1 );
@@ -269,7 +269,7 @@ class Monster {
     movementLogic();
     playerCollision();
     healthBar();
-    seenByFlashlight();
+    if(flashlight.on) seenByFlashlight();
   }
 
   // Accessors
