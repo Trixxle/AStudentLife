@@ -88,7 +88,12 @@ void setup(){
 }
 
 void draw(){
-  if(!gameOver){
+  if(gameOver){
+    background(0);
+    fill(WHITE);
+    text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
+  }
+  else{
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
   
@@ -127,12 +132,12 @@ void draw(){
     student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
     // GAME OVER
-    if(student.isHealthEmpty() && playerScore > 40){
+    if(student.isHealthEmpty()){ //&& playerScore > 400){
       gameOver();
     }
   
     // GAME WON
-    if(student.isHealthEmpty() && playerScore <= 40){
+    if(student.isHealthEmpty() && playerScore <= 400){
     
     }
   
@@ -159,11 +164,6 @@ void draw(){
   
     ++spawnTime;
     if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
-  }
-  else{
-    background(0);
-    fill(WHITE);
-    text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
   }
 } //<>//
 
