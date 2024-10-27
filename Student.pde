@@ -55,6 +55,7 @@ class Student {
   
   // Sets the gender of the student to male if any of the weather conditions in the function are met.
   // If these are not met the student is female.
+  // The weather conditions are in Dutch as that is the language the API uses.
   void setGender(String currentWeather){
     switch(currentWeather){
       case "zonnig":

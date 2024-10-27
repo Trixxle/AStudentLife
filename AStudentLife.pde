@@ -39,6 +39,7 @@ boolean GLOBAL_WALL = false;
 boolean restartGame = false;
 boolean gameOver = false;
 boolean firstGame = true;
+boolean instructions = false;
 
 boolean timeLock = false;
 float timeWhenLocked = 0;
@@ -95,7 +96,8 @@ void draw(){
     text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
   }
   if(firstGame){
-    
+    background(0);
+    text("Welcome to A Student Life! Press P to start!", 200, height/2);
   }
   else{
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
@@ -144,7 +146,7 @@ void draw(){
   
     flashlight.display();
   
-    //displayPositionData();
+    displayPositionData();
     
     displayPlayerHealth();
   
@@ -222,6 +224,7 @@ void displayPositionData(){
   String spawnTimeStr = "\nSpawn time: " + spawnTime;
   String spawnRateStr = "\nSpawn rate: " + monsterSpawnRate;
   String closestPlatformToStudent = "\nClosest platform to student distance: " + student.closestPlatformDistance;
+  String playerGender = "\nGender = " + student.gender;
   text(s, 50, 120);
   text(s2, 50, 200);
   text(direction, 50, 250);
@@ -229,6 +232,7 @@ void displayPositionData(){
   text(spawnTimeStr, 50, 350);
   text(spawnRateStr, 50, 400);
   text(closestPlatformToStudent, 50, 450);
+  text(playerGender, 50, 500);
 }
 
 void keyPressed() {
@@ -250,6 +254,9 @@ void keyPressed() {
       break;
     case 82: // R
       if(gameOver) resetGame();
+      break;
+    case 80: // P
+      if(firstGame) firstGame = false;
       break;
   }
 }
