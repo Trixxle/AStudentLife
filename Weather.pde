@@ -13,6 +13,6 @@ class Weather{
     arrayJSON = response.getJSONArray("liveweer");
     specificResponse = arrayJSON.getJSONObject(0);
     weatherState = specificResponse.getString("image");
-    printArray(weatherState);
+    printArray("Current weather: " + weatherState);
   }
 }

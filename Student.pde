@@ -53,39 +53,48 @@ class Student {
 
   // Functions
   
-  // Sets the gender of the student to male if any of the weather conditions in the function are met.
+  // Sets the gender of the player to male if any of the weather conditions in the function are met.
   // If these are not met the student is female.
   // The weather conditions are in Dutch as that is the language the API uses.
   void setGender(String currentWeather){
     switch(currentWeather){
       case "zonnig":
-        gender = false;
+        gender = true;
         break;
       case "regen":
-        gender = false;
+        gender = true;
         break;
       case "hagel":
-        gender = false;
+        gender = true;
         break;
       case "sneeuw":
-        gender = false;
+        gender = true;
         break;
       case "lichtbewolkt":
-        gender = false;
+        gender = true;
         break;
       case "halfbewolkt_regen":
-        gender = false;
+        gender = true;
         break;
       case "nachtmist":
-        gender = false;
+        gender = true;
         break;
       case "nachtbewolkt":
-        gender = false;
-        break;
-      default:
         gender = true;
+        break;
     }
   }
+  
+  
+  // The following function is supposed to do the same as the function above, but more efficiently. Unfortunately, for some reason, it doesn't work
+  
+ //void setGender(String currentWeather){
+ //  String[] genderWeather = {"zonnig", "regen", "hagel", "sneeuw", "lichtbewolkt", "halfbewolkt_regen", "nachtmist", "nachtbewolkt"};
+ //  for(String weatherToCheck : genderWeather){
+ //    printArray(weatherToCheck);
+ //    if(weatherToCheck == currentWeather) gender = true;
+ //  }
+ // }
   
   void spawn(float newX, float newY) {
     x = newX;

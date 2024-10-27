@@ -76,7 +76,7 @@ void setup(){
   size(1500,800);
   textSize(24);
   
-  weather = new Weather("https://weerlive.nl/api/weerlive_api_v2.php?key=c10ebe3ca6&locatie=Amsterdam");
+  weather = new Weather("https://weerlive.nl/api/weerlive_api_v2.php?key=c10ebe3ca6&locatie=Enschede");
     
   //platforms.add(new Platform(360, 550, 200, 25, "safe", student));
   spawnPlatforms();
@@ -97,9 +97,14 @@ void draw(){
   }
   if(firstGame){
     background(0);
-    text("Welcome to A Student Life! Press P to start!", 200, height/2);
+    fill(WHITE);
+    text("Welcome to A Student Life! Press P to start!", 500, height/2);
+    Button startButton = new Button(500,500,200,50, "Start");
+    Button instructionButton = new Button(800, 500, 200, 50, "Instructions");
+    startButton.display();
+    instructionButton.display();
   }
-  else{
+  else if(!gameOver){
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
       
