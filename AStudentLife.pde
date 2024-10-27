@@ -158,6 +158,17 @@ void draw(){
   if(spawnTime % 1002 == 0 && monsterSpawnRate >= 50) monsterSpawnRate -= 50;
 } //<>//
 
+void resetGame(){
+  playerScore = 0;
+
+ monstersAmount = 0;
+
+ timeLock = false;
+ timeWhenLocked = 0;
+ spawnTime = 0;
+ monsterSpawnRate = 501;
+}
+
 void gameOver(){
   //int pressedKey;
   background(0);
