@@ -48,6 +48,7 @@ float monsterSpawnRate = 501;
 
 Student student = new Student();
 ArrayList<Monster> monsters = new ArrayList<Monster>();
+ArrayList<Button> buttons = new ArrayList<Button>();
 Flashlight flashlight = new Flashlight();
 Ground groundTiles[] = {new Ground(-750, student), new Ground(750, student)};
 Scenery sceneryTiles[] = {new Scenery(-750, student), new Scenery(750, student)};
@@ -79,20 +80,30 @@ void setup(){
 }
 
 void draw(){
+  
+  // GAME OVER
   if(gameOver){
     background(0);
     fill(WHITE);
     text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
   }
+  
+  // FIRST TIME START MENU
   if(firstGame){
     background(0);
     fill(WHITE);
     text("Welcome to A Student Life! Press P to start!", 500, height/2);
-    Button startButton = new Button(500,500,200,50, "Start");
-    Button instructionButton = new Button(800, 500, 200, 50, "Instructions");
-    startButton.display();
-    instructionButton.display();
+    buttons.add(new Button(500,500,200,50, "Start"));
+    buttons.add(new Button(800, 500, 200, 50, "Instructions"));
+    for(Button button : buttons){
+      button.display();
+      if(button.name == "Start" && button.pressed){
+        firstGame = false;
+      }
+    } 
   }
+  
+  // MAIN GAME
   else if(!gameOver){
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
@@ -276,7 +287,14 @@ void keyReleased() {
 }
 
 void mousePressed() {
-  if(mouseButton == LEFT) flashlight.turnOn();
+  if(mouseButton == LEFT) {
+    flashlight.turnOn();
+    if(!buttons.isEmpty()){
+      for(Button button : buttons){
+        button.buttonPressed(mouseX, mouseY);
+      }
+    }
+  }
 }
 
 void mouseReleased() {

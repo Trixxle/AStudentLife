@@ -15,6 +15,14 @@ class Button{
   }
   
   // Misc functions
+  
+  void buttonPressed(int cursorX, int cursorY){
+    print(cursorX + ' ' + cursorY);
+    if(cursorX >= x && cursorX <= x + w && cursorY >= y && cursorY <= y + h){
+      pressed = true;
+    }
+  }
+  
   void display(){
     noStroke();
     fill(WHITE);
