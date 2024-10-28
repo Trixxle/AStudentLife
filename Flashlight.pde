@@ -52,6 +52,7 @@ class Flashlight{
   void display(){
     if(!on){
       fill(0, opacity);
+      noStroke();
       image(flashlightMask, x, y);
       rect(0,0,width,height);
       if(opacity < 255) opacity += (255 - opacity) * 0.15;
