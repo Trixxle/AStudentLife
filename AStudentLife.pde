@@ -14,12 +14,13 @@ color RED = color(255,0,0);
 // Global world variables
 PImage flashlightMask;
 PImage groundTile;
-PImage sceneryTile;
+//PImage sceneryTile;
+PImage spriteImagesStudent[];
 
 String instructionsText = "You are a student, which means, of course, that you hate responsibilities!\nYou must run away from them and survive! Use W A S D to move around the infinite world.\nHold your left mouse button " +
                           "to turn it on and to be able to see. Your flashlight is also a weapon!\nPoint it at responsibilities to kill them. The closer a responsibility is to the center of the\nflashlight the more damage" + 
-                          " it will receive! But be careful! Your flashlight has a battery that drains\nwhile you use it. Killing responsibilities will add more battery life, but the more mresponsibilities there are,"+
-                          "\nthe less battery each one gives.";
+                          " it will receive! But be careful! Your flashlight has a battery that drains\nwhile you use it, and it degrades over time, so be VERY resourceful with it. Killing responsibilities will\nadd more" + 
+                          "battery life, but the more mresponsibilities there are, the less battery each one gives.";
 
 float GRAVITY = 0.3;
 float FRICTION = 0.96;
@@ -27,7 +28,7 @@ float BOUNCE = -0.7;
 float GROUND_LEVEL = 700.00;
 float JUMP_SPEED = -10;
 
-int frames = 24;
+int frames = 33;
 int monstersAmount = 0;
 int playerScore = 0;
 
@@ -66,7 +67,7 @@ void setup(){
   //frameRate(144);
   flashlightMask = loadImage("FlashlightMask.png");
   groundTile = loadImage("ground.png");
-  sceneryTile = loadImage("scenery.png");
+  //sceneryTile = loadImage("scenery.png");
  
   imageMode(CENTER);
   size(1500,800);
@@ -78,10 +79,11 @@ void setup(){
   
   student.setGender(weather.weatherState);
   
-  //spriteImages = new PImage[frames];
-  //for(int i = 0; i < frames; ++i){
-  //spriteImages[i] = loadImage("student"+nf(i+1,4)+".png");
-  //}
+  spriteImagesStudent = new PImage[frames];
+  for(int i = 0; i < frames; ++i){
+  spriteImagesStudent[i] = loadImage("Individual Sprites/student"+nf(i,2)+".png");
+  spriteImagesStudent[i].resize(135,100);
+  }
 }
 
 void draw(){
@@ -96,12 +98,12 @@ void draw(){
   // FIRST TIME START MENU
   if(firstGame){
     if(buttons.size() < 2){
-      buttons.add(new Button(500,500,200,50, "Start"));
+      buttons.add(new Button(500, 500, 200, 50, "Start"));
       buttons.add(new Button(800, 500, 200, 50, "Instructions"));
     }
     background(0);
     fill(WHITE);
-    text("Welcome to A Student Life!!", 550, height/2);
+    text("Welcome to A Student Life!!", 620, height/2);
 
     for(Button button : buttons){
       button.display();
@@ -118,10 +120,10 @@ void draw(){
   
   // INSTRUCTIONS
   if(instructions){
-    if(buttons.size() < 1) buttons.add(new Button(500,500,200,50, "Start"));
+    if(buttons.size() < 1) buttons.add(new Button(650,500,200,50, "Start"));
     background(0);
     fill(WHITE);
-    text(instructionsText,200,250);
+    text(instructionsText,300,250);
     
      for(Button button : buttons){
       button.display();
@@ -146,7 +148,7 @@ void draw(){
     
     if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
   
-    student.debugging = true;
+    //student.debugging = true;
     for(Monster monster : monsters){
       monster.debugging = true;
     }

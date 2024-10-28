@@ -7,6 +7,7 @@ class Student {
   boolean lookingDirection = false; // False is left, true is right;
   int frameSequence;
   int frameOffset;
+  int frameHold = 0;
   
   // Misc
   boolean beingAttacked = false;
@@ -28,7 +29,7 @@ class Student {
   // Constructors
   Student() {
     w = 50;
-    h = 50;
+    h = 80;
     x = 50;
     y = GROUND_LEVEL;
     vx = 0;
@@ -43,7 +44,7 @@ class Student {
     collisionSide = "";
     currentFrame = 0;
     lookingDirection = true;
-    frameSequence = 6; // temp value
+    frameSequence = 4; // temp value
     frameOffset = 0;
     
     //position.x = 50;
@@ -163,10 +164,12 @@ class Student {
     if(left && !right){
       accelerationX = -0.2;
       FRICTION = 1;
+      lookingDirection = false;
     }
     if(right && !left){
       accelerationX = 0.2;
       FRICTION = 1;
+      lookingDirection = true;
     }
     if(!left && !right){
       accelerationX = 0;
@@ -230,7 +233,57 @@ class Student {
       //circle( position.x, position.y, size );
       rect(x,y,w,h);
     }
+    
     movementLogic();
+    
+    // Sprites walking right
+    if(lookingDirection && abs(vx) > 0 && abs(vy) == 0){
+      frameSequence = 6;
+      image(spriteImagesStudent[currentFrame+13], x + halfWidth, y + 32);    
+    }
+    
+    // Sprite walking left
+    if(!lookingDirection && abs(vx) > 0 && abs(vy) == 0){
+      frameSequence = 6;
+      image(spriteImagesStudent[currentFrame+22], x + halfWidth, y + 32);    
+    }
+    
+    // Sprites jumping right
+    if(lookingDirection && vy < 0){
+      frameSequence = 3;
+      image(spriteImagesStudent[currentFrame+0], x + halfWidth, y + 32);    
+    }
+    
+    // Sprites falling right
+    if(lookingDirection && vy > 0){
+      frameSequence = 2;
+      image(spriteImagesStudent[currentFrame+3], x + halfWidth, y + 32);
+    }
+    
+    // Sprites jumping left
+    if(!lookingDirection && vy < 0){
+      frameSequence = 3;
+      if(currentFrame + 30 > 32) currentFrame = 2;
+      image(spriteImagesStudent[currentFrame+30], x + halfWidth, y + 32);    
+    }
+    
+    // Sprites falling left
+    if(!lookingDirection && vy > 0){
+      frameSequence = 2;
+      image(spriteImagesStudent[currentFrame+28], x + halfWidth, y + 32);
+    }
+    
+    // Sprites idling
+    if(abs(vx) == 0 && abs(vy) ==0){
+      frameSequence = 4;
+      image(spriteImagesStudent[currentFrame+5], x + halfWidth, y + 32);
+    }
+    
+    if(frameHold == 8){
+      currentFrame = (currentFrame + 1) % frameSequence;
+      frameHold = 0;
+    }
+    ++frameHold;
   }
 
   // Accessors

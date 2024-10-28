@@ -104,7 +104,7 @@ Platform closestPlatform(Student r1, ArrayList<Platform> platforms){ //<>//
   float previousDistance = 9999999; // Random big number to give the algorithm something to work with
     for(Platform platform : platforms){
       distanceX = abs((r1.x + r1.halfWidth) - (platform.x + platform.halfWidth));
-      distanceY = abs((r1.y + r1.halfHeight) - (platform.y + platform.halfHeight));
+      distanceY = abs((r1.y + r1.h) - (platform.y + platform.halfHeight));
       combinedDistance = distanceY + distanceX;
       if(abs(combinedDistance) < previousDistance){
         closest = i;
@@ -127,7 +127,7 @@ Platform closestPlatform(Monster r1, ArrayList<Platform> platforms){
   float previousDistance = 9999999; // Random big number to give the algorithm something to work with
     for(Platform platform : platforms){
     distanceX = abs((r1.x + r1.halfWidth) - (platform.x + platform.halfWidth));
-    distanceY = abs((r1.y + r1.halfHeight) - (platform.y + platform.halfHeight));
+    distanceY = abs((r1.y + r1.h) - (platform.y + platform.halfHeight));
     combinedDistance = distanceY + distanceX;
     if(combinedDistance < previousDistance){
       closest = i;
