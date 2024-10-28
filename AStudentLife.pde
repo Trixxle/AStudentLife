@@ -18,7 +18,7 @@ PImage sceneryTile;
 
 String instructionsText = "You are a student, which means, of course, that you hate responsibilities!\nYou must run away from them and survive! Use W A S D to move around the infinite world.\nHold your left mouse button " +
                           "to turn it on and to be able to see. Your flashlight is also a weapon!\nPoint it at responsibilities to kill them. The closer a responsibility is to the center of the\nflashlight the more damage" + 
-                          " it will receive! But be careful! Your flashlight has a battery that drains\nwhile you use it. Killing monsters will add more battery life, but the more monsters there are,"+
+                          " it will receive! But be careful! Your flashlight has a battery that drains\nwhile you use it. Killing responsibilities will add more battery life, but the more mresponsibilities there are,"+
                           "\nthe less battery each one gives.";
 
 float GRAVITY = 0.3;
