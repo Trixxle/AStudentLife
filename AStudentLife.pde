@@ -14,13 +14,14 @@ color RED = color(255,0,0);
 // Global world variables
 PImage flashlightMask;
 PImage groundTile;
+
 //PImage sceneryTile;
 PImage spriteImagesStudent[];
 
 String instructionsText = "You are a student, which means, of course, that you hate responsibilities!\nYou must run away from them and survive! Use W A S D to move around the infinite world.\nHold your left mouse button " +
-                          "to turn it on and to be able to see. Your flashlight is also a weapon!\nPoint it at responsibilities to kill them. The closer a responsibility is to the center of the\nflashlight the more damage" + 
+                          "to turn the flashlight on and to be able to see. Your flashlight is also a weapon!\nPoint it at responsibilities to kill them. The closer a responsibility is to the center of the\nflashlight the more damage" + 
                           " it will receive! But be careful! Your flashlight has a battery that drains\nwhile you use it, and it degrades over time, so be VERY resourceful with it. Killing responsibilities will\nadd more" + 
-                          "battery life, but the more mresponsibilities there are, the less battery each one gives.";
+                          "battery life, but the more responsibilities there are, the less battery each one gives.";
 
 float GRAVITY = 0.3;
 float FRICTION = 0.96;
@@ -31,6 +32,7 @@ float JUMP_SPEED = -10;
 int frames = 33;
 int monstersAmount = 0;
 int playerScore = 0;
+int previousScore = 0;
 
 float GLOBAL_WORLD_COORDINATE = 0;
 boolean MONSTER_IS_ATTACKING = false;
@@ -93,6 +95,8 @@ void draw(){
     background(0);
     fill(WHITE);
     text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
+    String lastScore = "Your score was: " + previousScore;
+    text(lastScore, 400, height/2 + 100);
   }
   
   // FIRST TIME START MENU
@@ -170,6 +174,7 @@ void draw(){
 
     // GAME OVER
     if(student.isHealthEmpty()){ //&& playerScore > 400){
+      previousScore = playerScore;
       gameOver();
     }
   
