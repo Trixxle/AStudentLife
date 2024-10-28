@@ -2,7 +2,6 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 // Colors for quick color usage
-
 color LIGHT_GREY = color(50,50,50);
 color DARK_GREY = color(20,20,20);
 color BRICK_BROWN = color(67,51,40);
@@ -17,11 +16,17 @@ PImage flashlightMask;
 PImage groundTile;
 PImage sceneryTile;
 
+String instructionsText = "You are a student, which means, of course, that you hate responsibilities!\nYou must run away from them and survive! Use W A S D to move around the infinite world.\nHold your left mouse button " +
+                          "to turn it on and to be able to see. Your flashlight is also a weapon!\nPoint it at responsibilities to kill them. The closer a responsibility is to the center of the\nflashlight the more damage" + 
+                          " it will receive! But be careful! Your flashlight has a battery that drains\nwhile you use it. Killing monsters will add more battery life, but the more monsters there are,"+
+                          "\nthe less battery each one gives.";
+
 float GRAVITY = 0.3;
 float FRICTION = 0.96;
 float BOUNCE = -0.7;
 float GROUND_LEVEL = 700.00;
 float JUMP_SPEED = -10;
+
 int frames = 24;
 int monstersAmount = 0;
 int playerScore = 0;
@@ -40,8 +45,8 @@ boolean restartGame = false;
 boolean gameOver = false;
 boolean firstGame = true;
 boolean instructions = false;
-
 boolean timeLock = false;
+
 float timeWhenLocked = 0;
 float spawnTime = 0;
 float monsterSpawnRate = 501;
@@ -90,21 +95,45 @@ void draw(){
   
   // FIRST TIME START MENU
   if(firstGame){
+    if(buttons.size() < 2){
+      buttons.add(new Button(500,500,200,50, "Start"));
+      buttons.add(new Button(800, 500, 200, 50, "Instructions"));
+    }
     background(0);
     fill(WHITE);
-    text("Welcome to A Student Life! Press P to start!", 500, height/2);
-    buttons.add(new Button(500,500,200,50, "Start"));
-    buttons.add(new Button(800, 500, 200, 50, "Instructions"));
+    text("Welcome to A Student Life!!", 550, height/2);
+
     for(Button button : buttons){
       button.display();
       if(button.name == "Start" && button.pressed){
         firstGame = false;
       }
-    } 
+      if(button.name == "Instructions" && button.pressed) {
+        instructions = true;
+        firstGame = false;
+      }
+    }
+    if(!firstGame) buttons.clear();
+  }
+  
+  // INSTRUCTIONS
+  if(instructions){
+    if(buttons.size() < 1) buttons.add(new Button(500,500,200,50, "Start"));
+    background(0);
+    fill(WHITE);
+    text(instructionsText,200,250);
+    
+     for(Button button : buttons){
+      button.display();
+      if(button.name == "Start" && button.pressed) {
+        instructions = false;
+      }
+    }
+    if(!instructions) buttons.clear();
   }
   
   // MAIN GAME
-  else if(!gameOver){
+  else if(!firstGame && !instructions && !gameOver){
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
       
@@ -151,9 +180,10 @@ void draw(){
   
     flashlight.display();
   
-    displayPositionData();
+    //displayPositionData();
     
     displayPlayerHealth();
+    displayFlashlightBattery();
   
     displayScore();
   
@@ -164,6 +194,8 @@ void draw(){
           monsterItr.remove();
           --monstersAmount;
           playerScore += 100 + (playerScore * 0.1);
+          //flashlight.addBattery(50 - monstersAmount * 0.8);
+          flashlight.addBattery(30 - spawnTime * 0.002);
           MONSTER_IS_ATTACKING = false;
       }
     }
@@ -188,6 +220,8 @@ void resetGame(){
  spawnPlatforms();
  MONSTER_IS_ATTACKING = false;
  gameOver = false;
+ flashlight.battery = 100;
+ GLOBAL_WORLD_COORDINATE = 0;
 }
 
 void gameOver(){
@@ -211,13 +245,19 @@ void spawnPlatforms(){
 void displayScore(){
   fill(WHITE);
   String playerScoreStr = "\nScore: " + playerScore;
-  text(playerScoreStr,50,100);
+  text(playerScoreStr,50,150);
 }
 
 void displayPlayerHealth(){
   noStroke();
   fill(255, 0, 0);
   rect(50,50,student.getHealth()*2,25);
+}
+
+void displayFlashlightBattery(){
+  noStroke();
+  fill(0,255,0);
+  rect(50,100,flashlight.battery*2,25);
 }
 
 void displayPositionData(){
@@ -260,9 +300,6 @@ void keyPressed() {
     case 82: // R
       if(gameOver) resetGame();
       break;
-    case 80: // P
-      if(firstGame) firstGame = false;
-      break;
   }
 }
 
@@ -288,7 +325,7 @@ void keyReleased() {
 
 void mousePressed() {
   if(mouseButton == LEFT) {
-    flashlight.turnOn();
+    if(!flashlight.isBatteryEmpty()) flashlight.turnOn();
     if(!buttons.isEmpty()){
       for(Button button : buttons){
         button.buttonPressed(mouseX, mouseY);
@@ -298,5 +335,5 @@ void mousePressed() {
 }
 
 void mouseReleased() {
-  if(mouseButton == LEFT) flashlight.turnOff();
+  if(mouseButton == LEFT && !flashlight.isBatteryEmpty()) flashlight.turnOff();
 }

@@ -17,7 +17,7 @@ class Button{
   // Misc functions
   
   void buttonPressed(int cursorX, int cursorY){
-    print(cursorX + ' ' + cursorY);
+    print("\n" + cursorX + " " + cursorY);
     if(cursorX >= x && cursorX <= x + w && cursorY >= y && cursorY <= y + h){
       pressed = true;
     }
