@@ -239,43 +239,49 @@ class Student {
     // Sprites walking right
     if(lookingDirection && abs(vx) > 0 && abs(vy) == 0){
       frameSequence = 6;
+      if(currentFrame + 13 > 32) currentFrame = 9;
       image(spriteImagesStudent[currentFrame+13], x + halfWidth, y + 32);    
     }
     
     // Sprite walking left
-    if(!lookingDirection && abs(vx) > 0 && abs(vy) == 0){
+    else if(!lookingDirection && abs(vx) > 0 && abs(vy) == 0){
       frameSequence = 6;
+      if(currentFrame + 22 > 32) currentFrame = 10;
       image(spriteImagesStudent[currentFrame+22], x + halfWidth, y + 32);    
     }
     
     // Sprites jumping right
-    if(lookingDirection && vy < 0){
+    else if(lookingDirection && vy < 0){
       frameSequence = 3;
+      if(currentFrame + 0 > 32) currentFrame = 32;
       image(spriteImagesStudent[currentFrame+0], x + halfWidth, y + 32);    
     }
     
     // Sprites falling right
-    if(lookingDirection && vy > 0){
+    else if(lookingDirection && vy > 0){
       frameSequence = 2;
+      if(currentFrame + 3 > 32) currentFrame = 3;
       image(spriteImagesStudent[currentFrame+3], x + halfWidth, y + 32);
     }
     
     // Sprites jumping left
-    if(!lookingDirection && vy < 0){
+    else if(!lookingDirection && vy < 0){
       frameSequence = 3;
       if(currentFrame + 30 > 32) currentFrame = 2;
       image(spriteImagesStudent[currentFrame+30], x + halfWidth, y + 32);    
     }
     
     // Sprites falling left
-    if(!lookingDirection && vy > 0){
+    else if(!lookingDirection && vy > 0){
       frameSequence = 2;
+      if(currentFrame + 28 > 32) currentFrame = 4;
       image(spriteImagesStudent[currentFrame+28], x + halfWidth, y + 32);
     }
     
     // Sprites idling
-    if(abs(vx) == 0 && abs(vy) ==0){
+    else if(abs(vx) == 0 && abs(vy) ==0){
       frameSequence = 4;
+      if(currentFrame + 13 > 32) currentFrame = 27;
       image(spriteImagesStudent[currentFrame+5], x + halfWidth, y + 32);
     }
     
