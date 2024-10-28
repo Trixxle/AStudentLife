@@ -260,7 +260,7 @@ class Student {
     // Sprites falling right
     else if(lookingDirection && vy > 0){
       frameSequence = 2;
-      if(currentFrame + 3 > 32) currentFrame = 3;
+      if(currentFrame + 3 > 32) currentFrame = 29;
       image(spriteImagesStudent[currentFrame+3], x + halfWidth, y + 32);
     }
     
@@ -281,7 +281,7 @@ class Student {
     // Sprites idling
     else if(abs(vx) == 0 && abs(vy) ==0){
       frameSequence = 4;
-      if(currentFrame + 13 > 32) currentFrame = 27;
+      if(currentFrame + 5 > 32) currentFrame = 27;
       image(spriteImagesStudent[currentFrame+5], x + halfWidth, y + 32);
     }
     
