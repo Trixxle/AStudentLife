@@ -8,8 +8,8 @@ class Weather{
   Weather(String newUrl){
     url = newUrl;
     //response = loadJSONObject(url);
-    //saveJSONObject(response, "response.json");
-    response = loadJSONObject("response.json");
+    //saveJSONObject(response, "data/response.json");
+    response = loadJSONObject("data/response.json");
     arrayJSON = response.getJSONArray("liveweer");
     specificResponse = arrayJSON.getJSONObject(0);
     weatherState = specificResponse.getString("image");
