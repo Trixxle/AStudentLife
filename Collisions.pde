@@ -46,7 +46,6 @@ String platformCollision(Monster r1, Platform r2){
   return "";
 }
 
-
 String platformCollision(Student r1, Platform r2){
   if(r1.vy < 0) return "none";
   if(r1.y + r1.halfHeight > r2.y + r2.halfHeight) return "none";
