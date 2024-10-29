@@ -17,6 +17,7 @@ PImage groundTile;
 
 //PImage sceneryTile;
 PImage spriteImagesStudent[];
+//PImage spritesTypeOne[];
 
 String instructionsText = "You are a student, which means, of course, that you hate responsibilities!\nYou must run away from them and survive! Use W A S D to move around the infinite world.\nHold your left mouse button " +
                           "to turn the flashlight on and to be able to see. Your flashlight is also a weapon!\nPoint it at responsibilities to kill them. The closer a responsibility is to the center of the\nflashlight the more damage" + 
@@ -82,6 +83,11 @@ void setup(){
   
   student.setGender(weather.weatherState);
   
+  //for(int i = 0; i < 20; ++i){
+  //  spritesTypeOne[i] = loadImage("Type 1/monster"+nf(i,2)+".png");
+  //  spritesTypeOne[i].resize(135,100);
+  //}
+  
   frames = student.gender ? 34 : 33;
   
   spriteImagesStudent = new PImage[frames];
@@ -95,7 +101,7 @@ void setup(){
   else{ // Female
     for(int i = 0; i < frames; ++i){
     spriteImagesStudent[i] = loadImage("Individual Sprites Female/student"+nf(i,2)+".png");
-    spriteImagesStudent[i].resize(135,100);
+    spriteImagesStudent[i].resize(145,100);
     }
   }
 }
@@ -197,7 +203,7 @@ void draw(){
   
     flashlight.display();
   
-    displayPositionData();
+    //displayPositionData();
     
     displayPlayerHealth();
     displayFlashlightBattery();

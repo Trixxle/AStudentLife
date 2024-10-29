@@ -3,18 +3,23 @@ class Monster {
   
   // Image variables
   int currentFrame; 
-  boolean lookingDirection = false; // False is left, true is right;
   int frameSequence;
   int frameOffset;
+  int frames;
+  int type;
+  int frameHold = 0;
   
   boolean attacking = false;
   boolean debugging = false;
   boolean isVisible = false;
   boolean isOnGround = false;
   boolean isDead = false;
+  boolean lookingDirection = false; // False is left, true is right;
     
   float halfWidth, halfHeight;
   String collisionSide;
+  
+  PImage sprites[];
     
   Student target;
   Flashlight flashlightTarget;
@@ -44,7 +49,16 @@ class Monster {
     lookingDirection = true;
     frameSequence = 6; // temp value
     frameOffset = 0;
-    
+    //type = (int)random(1,3);
+    type = 1;
+    if(type == 1){
+      frames = 20;
+      sprites = new PImage[frames];
+      for(int i = 0; i < 20; ++i){
+        sprites[i] = loadImage("Type 1/monster"+nf(i,2)+".png");
+        //sprites[i].resize(135,100);
+       }
+    }
     //position.x = 50;
     //position.y = GROUND_LEVEL  - size/2;
     float leftOrRight = random(-1,1);
@@ -65,6 +79,7 @@ class Monster {
       if(isHealthEmpty()){
         //monsters.remove(ID);
         isDead = true;
+        displaySprites();
         return;
       }
       else{
@@ -187,10 +202,12 @@ class Monster {
     if(target.x < x){
       accelerationX = -0.2;
       FRICTION = 1;
+      lookingDirection = false;
     }
     if(target.x > x){
       accelerationX = 0.2;
       FRICTION = 1;
+      lookingDirection = true;
     }
 
     if(target.y < y && abs(target.x - x) < 10 && isOnGround){
@@ -267,8 +284,53 @@ class Monster {
     }
     movementLogic();
     playerCollision();
+    displaySprites();
     healthBar();
     if(flashlight.on) seenByFlashlight();
+  }
+  
+  void displaySprites(){
+    if(type == 1){
+      // Sprites right
+      if(lookingDirection && abs(vx) > 0){
+        frameSequence = 4;
+        if(currentFrame + 12 > 20) currentFrame = 8;
+        image(sprites[currentFrame+12], x + halfWidth, y + 12);    
+      }
+    
+      // Sprites left
+      else if(!lookingDirection && abs(vx) > 0){
+        frameSequence = 4;
+        if(currentFrame + 16 > 20) currentFrame = 4;
+        image(sprites[currentFrame+16], x + halfWidth, y + 12);    
+      }
+
+      // Sprites idling
+      else if(abs(vx) == 0 && abs(vy) == 0){
+        frameSequence = 6;
+        if(currentFrame + 6 > 20) currentFrame = 14;
+        image(sprites[currentFrame+6], x + halfWidth, y + 12);
+      }
+      
+      // Sprites Dead
+      else if(isDead){
+        frameSequence = 6;
+        if(currentFrame + 5 > 20) currentFrame = 20;
+        image(sprites[currentFrame+0], x + halfWidth, y + 12);
+      }
+    }
+    
+    if(frameHold == 8){
+      currentFrame = (currentFrame + 1) % frameSequence;
+      frameHold = 0;
+    }      
+    ++frameHold;
+  }
+  
+  void displayType2(){
+  }
+  
+  void displayType3(){
   }
 
   // Accessors
