@@ -49,6 +49,7 @@ boolean gameOver = false;
 boolean firstGame = true;
 boolean instructions = false;
 boolean timeLock = false;
+boolean pause = false;
 
 float timeWhenLocked = 0;
 float spawnTime = 0;
@@ -140,12 +141,8 @@ void draw(){
     fill(WHITE);
     text(instructionsText,300,250);
     
-     for(Button button : buttons){
-      button.display();
-      if(button.name == "Start" && button.pressed) {
-        instructions = false;
-      }
-    }
+    buttons.get(0).display();
+    if(buttons.get(0).name == "Start" && buttons.get(0).pressed) instructions = false;
     if(!instructions) buttons.clear();
   }
   
@@ -154,6 +151,8 @@ void draw(){
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
       
+    if(buttons.size() < 1) buttons.add(new Button(1350,50,100,50, "Pause"));
+
     if(spawnTime % monsterSpawnRate == 0 && !timeLock && spawnTime != 0){
       timeLock = true;
       timeWhenLocked = spawnTime;
@@ -202,6 +201,8 @@ void draw(){
     
     displayPlayerHealth();
     displayFlashlightBattery();
+    buttons.get(0).display();
+    if(buttons.get(0).name == "Start" && buttons.get(0).pressed) pause = true;
   
     displayScore();
   
