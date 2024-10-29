@@ -25,10 +25,12 @@ class Student {
   
   float closestPlatformDistance;
   
+  WorldSounds worldSounds;
+  
   float w, h, x, y, vx, vy, accelerationX, accelerationY, speedLimit;
 
   // Constructors
-  Student() {
+  Student(WorldSounds newWorldSounds) {
     w = 50;
     h = 80;
     x = 50;
@@ -47,6 +49,8 @@ class Student {
     lookingDirection = true;
     frameSequence = 4; // temp value
     frameOffset = 0;
+    
+    worldSounds = newWorldSounds;
     
     //position.x = 50;
     //position.y = GROUND_LEVEL  - size/2;
@@ -181,6 +185,7 @@ class Student {
       vy = JUMP_SPEED;
       isOnGround = false;
       FRICTION = 1;
+      worldSounds.playJumpSound();
     }
     if(down && !up){
       //accelerationY = 0.2;

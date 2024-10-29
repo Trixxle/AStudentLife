@@ -1,5 +1,9 @@
 import java.util.Iterator;
 import java.util.ListIterator;
+import processing.sound.*;
+
+SoundFile mainSong;
+SoundFile jumpSound;
 
 // Colors for quick color usage
 color LIGHT_GREY = color(50,50,50);
@@ -58,7 +62,8 @@ float timeWhenLocked = 0;
 float spawnTime = 0;
 float monsterSpawnRate = 501;
 
-Student student = new Student();
+WorldSounds worldSounds = new WorldSounds();
+Student student = new Student(worldSounds);
 ArrayList<Monster> monsters = new ArrayList<Monster>();
 ArrayList<Button> buttons = new ArrayList<Button>();
 Flashlight flashlight = new Flashlight();
@@ -69,7 +74,11 @@ Weather weather;
 
 ArrayList<Platform> platforms = new ArrayList<Platform>();
 
-void setup(){
+void setup(){  
+  mainSong = new SoundFile(this, "mainSong.wav");
+  jumpSound = new SoundFile(this, "jump.wav");
+  jumpSound.amp(0.1);
+  worldSounds.playMainSong();
   //frameRate(144);
   flashlightMask = loadImage("FlashlightMask.png");
   groundTile = loadImage("ground.png");
