@@ -8,6 +8,7 @@ class Student {
   int frameSequence;
   int frameOffset;
   int frameHold = 0;
+  boolean frameRan = false; // Used for out of bounds protection during sprite sequences
   
   // Misc
   boolean beingAttacked = false;
@@ -301,57 +302,65 @@ class Student {
     // Sprites walking right
     if(lookingDirection && abs(vx) > 0 && abs(vy) == 0){
       frameSequence = 8;
-      if(currentFrame + 12 > 33) currentFrame = 20;
+      if(frameRan) currentFrame = 0;
       image(spriteImagesStudent[currentFrame+12], x + halfWidth, y + 32);    
+      frameRan = true;
     }
     
     // Sprite walking left
     else if(!lookingDirection && abs(vx) > 0 && abs(vy) == 0){
       frameSequence = 8;
-      if(currentFrame + 26 > 33) currentFrame = 7;
+      if(frameRan) currentFrame = 0;
       image(spriteImagesStudent[currentFrame+26], x + halfWidth, y + 32);    
+      frameRan = true;
     }
     
     // Sprites jumping right
     else if(lookingDirection && vy < 0){
       frameSequence = 3;
-      if(currentFrame + 0 > 33) currentFrame = 33;
+      if(frameRan) currentFrame = 0;
       image(spriteImagesStudent[currentFrame+0], x + halfWidth, y + 32);    
+      frameRan = true;
     }
     
     // Sprites falling right
     else if(lookingDirection && vy > 0){
       frameSequence = 3;
-      if(currentFrame + 3 > 33) currentFrame = 30;
+      if(frameRan) currentFrame = 0;
       image(spriteImagesStudent[currentFrame+3], x + halfWidth, y + 32);
+      frameRan = true;
     }
     
     // Sprites jumping left
     else if(!lookingDirection && vy < 0){
       frameSequence = 3;
-      if(currentFrame + 20 > 33) currentFrame = 13;
+      if(frameRan) currentFrame = 0;
       image(spriteImagesStudent[currentFrame+20], x + halfWidth, y + 32);    
+      frameRan = true;
     }
     
     // Sprites falling left
     else if(!lookingDirection && vy > 0){
       frameSequence = 3;
-      if(currentFrame + 23 > 33) currentFrame = 10;
+      if(frameRan) currentFrame = 0;
       image(spriteImagesStudent[currentFrame+23], x + halfWidth, y + 32);
+      frameRan = true;
     }
     
     // Sprites idling
     else if(abs(vx) == 0 && abs(vy) ==0){
       frameSequence = 6;
-      if(currentFrame + 6 > 33) currentFrame = 27;
+      if(frameRan) currentFrame = 0;
       image(spriteImagesStudent[currentFrame+6], x + halfWidth, y + 32);
+      frameRan = true;
     }
     
-    if(frameHold == 8){
+    if(frameHold == 6){
       currentFrame = (currentFrame + 1) % frameSequence;
       frameHold = 0;
     }
     ++frameHold;
+    frameRan = false;
   }
 
   // Accessors

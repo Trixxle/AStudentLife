@@ -14,6 +14,7 @@ color RED = color(255,0,0);
 // Global world variables
 PImage flashlightMask;
 PImage groundTile;
+PImage platformImage;
 
 //PImage sceneryTile;
 PImage spriteImagesStudent[];
@@ -87,6 +88,8 @@ void setup(){
   //  spritesTypeOne[i] = loadImage("Type 1/monster"+nf(i,2)+".png");
   //  spritesTypeOne[i].resize(135,100);
   //}
+  
+  platformImage = loadImage("platform.png");
   
   frames = student.gender ? 34 : 33;
   
@@ -168,23 +171,18 @@ void draw(){
     
     if(spawnTime == timeWhenLocked + 1 || (timeWhenLocked == 59 && spawnTime == 0)) timeLock = false;
   
-    //student.debugging = true;
-    for(Monster monster : monsters){
-      monster.debugging = true;
-    }
-      
     environment.display();
-  
-    student.display();
- 
-    for(Monster monster : monsters){
-      monster.collisionSide = platformCollision(monster, closestPlatform(monster, platforms));
-      monster.display();
-    }
   
     for(Platform platform : platforms){
       platform.display();
     }
+    
+    for(Monster monster : monsters){
+      monster.collisionSide = platformCollision(monster, closestPlatform(monster, platforms));
+      monster.display();
+    }
+    
+    student.display();
   
     student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 

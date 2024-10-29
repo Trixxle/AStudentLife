@@ -25,5 +25,6 @@ class Platform{
     noStroke();
     fill(fillColor);
     rect(x,y,w,h);
+    image(platformImage, x + halfWidth, y + halfHeight);
   }
 }

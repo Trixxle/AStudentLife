@@ -15,6 +15,7 @@ class Monster {
   boolean isOnGround = false;
   boolean isDead = false;
   boolean lookingDirection = false; // False is left, true is right;
+  boolean frameRan = false; // Used for out of bounds protection during sprite sequences
     
   float halfWidth, halfHeight;
   String collisionSide;
@@ -32,7 +33,7 @@ class Monster {
     flashlightTarget = newFlashlight;
     personalSpeedDeviation = random(-0.8,0.8);
     w = 50;
-    h = 50;
+    h = 60;
     x = 50;
     y = GROUND_LEVEL;
     vx = 0;
@@ -49,14 +50,22 @@ class Monster {
     lookingDirection = true;
     frameSequence = 6; // temp value
     frameOffset = 0;
-    //type = (int)random(1,3);
-    type = 1;
+    type = (random(-10,10) > 0) ? 1 : 2;
+    //type = 2;
     if(type == 1){
       frames = 20;
       sprites = new PImage[frames];
-      for(int i = 0; i < 20; ++i){
+      for(int i = 0; i < frames; ++i){
         sprites[i] = loadImage("Type 1/monster"+nf(i,2)+".png");
         //sprites[i].resize(135,100);
+       }
+    }
+    if(type == 2){
+      frames = 24;
+      sprites = new PImage[frames];
+      for(int i = 0; i < frames; ++i){
+        sprites[i] = loadImage("Type 2/monster"+nf(i,2)+".png");
+        sprites[i].resize(115,110);
        }
     }
     //position.x = 50;
@@ -210,7 +219,7 @@ class Monster {
       lookingDirection = true;
     }
 
-    if(target.y < y && abs(target.x - x) < 10 && isOnGround){
+    if(target.y+20 < y && abs(target.x - x) < 10 && isOnGround){
       //accelerationY = -0.2;
       //GRAVITY = 0;
       vy = JUMP_SPEED;
@@ -218,7 +227,7 @@ class Monster {
       FRICTION = 1;
     }
     
-    if(target.y < y && collisionSide == "bottom"){
+    if(target.y+20 < y && collisionSide == "bottom"){
       vy = JUMP_SPEED;
       isOnGround = false;
       FRICTION = 1;
@@ -294,36 +303,95 @@ class Monster {
       // Sprites right
       if(lookingDirection && abs(vx) > 0){
         frameSequence = 4;
-        if(currentFrame + 12 > 20) currentFrame = 8;
-        image(sprites[currentFrame+12], x + halfWidth, y + 12);    
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+12], x + halfWidth, y + 22);    
+        frameRan = true;
       }
     
       // Sprites left
       else if(!lookingDirection && abs(vx) > 0){
         frameSequence = 4;
-        if(currentFrame + 16 > 20) currentFrame = 4;
-        image(sprites[currentFrame+16], x + halfWidth, y + 12);    
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+16], x + halfWidth, y + 22);    
+        frameRan = true;
       }
 
       // Sprites idling
       else if(abs(vx) == 0 && abs(vy) == 0){
         frameSequence = 6;
-        if(currentFrame + 6 > 20) currentFrame = 14;
-        image(sprites[currentFrame+6], x + halfWidth, y + 12);
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+6], x + halfWidth, y + 22);
+        frameRan = true;
       }
-      
-      // Sprites Dead
-      else if(isDead){
+    }
+    
+    if(type == 2){
+      // Sprites walking right
+      if(lookingDirection && abs(vx) > 0 && abs(vy) == 0){
+        frameSequence = 5;
+        if(frameRan) currentFrame = 0;
+         image(sprites[currentFrame+12], x + halfWidth, y + 18);    
+         frameRan = true;
+        }
+    
+      // Sprite walking left
+      else if(!lookingDirection && abs(vx) > 0 && abs(vy) == 0){
+        frameSequence = 5;
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+19], x + halfWidth, y + 18);    
+        frameRan = true;
+      }
+    
+      // Sprites jumping right
+      else if(lookingDirection && vy < 0){
+        frameSequence = 1;
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+4], x + halfWidth, y + 18);    
+        frameRan = true;
+      }
+    
+      // Sprites falling right
+      else if(lookingDirection && vy > 0){
+        frameSequence = 1;
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+5], x + halfWidth, y + 18);
+        frameRan = true;
+      }
+    
+      // Sprites jumping left
+      else if(!lookingDirection && vy < 0){
+        frameSequence = 1;
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+18], x + halfWidth, y + 18);    
+        frameRan = true;
+      }
+    
+      // Sprites falling left
+      else if(!lookingDirection && vy > 0){
+        frameSequence = 1;
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+17], x + halfWidth, y + 18);
+        frameRan = true;
+      }
+    
+      // Sprites idling
+      else if(abs(vx) == 0 && abs(vy) ==0){
         frameSequence = 6;
-        if(currentFrame + 5 > 20) currentFrame = 20;
-        image(sprites[currentFrame+0], x + halfWidth, y + 12);
+        if(frameRan) currentFrame = 0;
+        image(sprites[currentFrame+6], x + halfWidth, y + 18);
+        frameRan = true;
       }
+    }
+    
+    if(type  == 3){
+    
     }
     
     if(frameHold == 8){
       currentFrame = (currentFrame + 1) % frameSequence;
       frameHold = 0;
     }      
+    frameRan = false;
     ++frameHold;
   }
   
