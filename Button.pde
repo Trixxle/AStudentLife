@@ -24,7 +24,7 @@ class Button{
   }
   
   void display(){
-    noStroke();
+    stroke(0);
     fill(WHITE);
     rect(x,y,w,h);
     fill(255,5,5);

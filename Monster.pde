@@ -61,7 +61,7 @@ class Monster {
        }
     }
     if(type == 2){
-      frames = 24;
+      frames = 25;
       sprites = new PImage[frames];
       for(int i = 0; i < frames; ++i){
         sprites[i] = loadImage("Type 2/monster"+nf(i,2)+".png");

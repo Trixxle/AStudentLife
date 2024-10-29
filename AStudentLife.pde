@@ -52,6 +52,7 @@ boolean firstGame = true;
 boolean instructions = false;
 boolean timeLock = false;
 boolean pause = false;
+boolean gameWon = false;
 
 float timeWhenLocked = 0;
 float spawnTime = 0;
@@ -120,6 +121,17 @@ void draw(){
     text(lastScore, 400, height/2 + 100);
   }
   
+  // GAME WON
+  if(gameWon){
+    if(buttons.get(0).name == "Pause") buttons.remove(0);
+    if(buttons.size() < 1) buttons.add(new Button(550,500,300,50, "Accept and live a nice life"));
+    background(WHITE);
+    fill(0);
+    text("You did it! You accepted the responsibilities instead of avoiding them and you lived happily ever after!!", 200, height/2);
+    buttons.get(0).display();
+    if(buttons.get(0).name == "Accept and live a nice life" && buttons.get(0).pressed) exit();
+  }
+  
   // FIRST TIME START MENU
   if(firstGame){
     if(buttons.size() < 2){
@@ -156,7 +168,7 @@ void draw(){
   }
   
   // MAIN GAME
-  else if(!firstGame && !instructions && !gameOver){
+  else if(!firstGame && !instructions && !gameOver && !gameWon){
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
       
@@ -187,14 +199,14 @@ void draw(){
     student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
     // GAME OVER
-    if(student.isHealthEmpty()){ //&& playerScore > 400){
+    if(student.isHealthEmpty() && playerScore > 400){
       previousScore = playerScore;
       gameOver();
     }
   
     // GAME WON
     if(student.isHealthEmpty() && playerScore <= 400){
-    
+      gameWon();
     }
   
     if(MONSTER_IS_ATTACKING) attackingOverlay();
@@ -245,6 +257,10 @@ void resetGame(){
  gameOver = false;
  flashlight.battery = 100;
  GLOBAL_WORLD_COORDINATE = 0;
+}
+
+void gameWon(){
+  gameWon = true;
 }
 
 void gameOver(){
