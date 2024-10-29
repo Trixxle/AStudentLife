@@ -77,7 +77,6 @@ ArrayList<Platform> platforms = new ArrayList<Platform>();
 void setup(){  
   mainSong = new SoundFile(this, "mainSong.wav");
   jumpSound = new SoundFile(this, "jump.wav");
-  jumpSound.amp(0.1);
   worldSounds.playMainSong();
   //frameRate(144);
   flashlightMask = loadImage("FlashlightMask.png");
@@ -208,13 +207,13 @@ void draw(){
     student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
     // GAME OVER
-    if(student.isHealthEmpty() && playerScore > 400){
+    if(student.isHealthEmpty() && playerScore > 100){
       previousScore = playerScore;
       gameOver();
     }
   
     // GAME WON
-    if(student.isHealthEmpty() && playerScore <= 400){
+    if(student.isHealthEmpty() && playerScore <= 100){
       gameWon();
     }
   
