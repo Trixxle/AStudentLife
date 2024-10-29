@@ -6,7 +6,8 @@ class WorldSounds{
     mainSong.loop();
   }
   
-  void playJumpSound(){
+  void playJumpSound(float volume){
+    jumpSound.amp(volume);
     jumpSound.play();
   }
 }

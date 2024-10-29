@@ -185,7 +185,7 @@ class Student {
       vy = JUMP_SPEED;
       isOnGround = false;
       FRICTION = 1;
-      worldSounds.playJumpSound();
+      worldSounds.playJumpSound(1);
     }
     if(down && !up){
       //accelerationY = 0.2;
