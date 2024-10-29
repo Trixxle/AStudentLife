@@ -236,10 +236,15 @@ class Student {
     
     movementLogic();
     
+    if(!gender) displayMaleSprites();
+    else displayFemaleSprites();
+  }
+  
+  void displayMaleSprites(){
     // Sprites walking right
     if(lookingDirection && abs(vx) > 0 && abs(vy) == 0){
       frameSequence = 6;
-      if(currentFrame + 13 > 32) currentFrame = 9;
+      if(currentFrame + 13 > 32) currentFrame = 19;
       image(spriteImagesStudent[currentFrame+13], x + halfWidth, y + 32);    
     }
     
@@ -283,6 +288,63 @@ class Student {
       frameSequence = 4;
       if(currentFrame + 5 > 32) currentFrame = 27;
       image(spriteImagesStudent[currentFrame+5], x + halfWidth, y + 32);
+    }
+    
+    if(frameHold == 8){
+      currentFrame = (currentFrame + 1) % frameSequence;
+      frameHold = 0;
+    }
+    ++frameHold;
+  }
+
+  void displayFemaleSprites(){
+    // Sprites walking right
+    if(lookingDirection && abs(vx) > 0 && abs(vy) == 0){
+      frameSequence = 8;
+      if(currentFrame + 12 > 33) currentFrame = 20;
+      image(spriteImagesStudent[currentFrame+12], x + halfWidth, y + 32);    
+    }
+    
+    // Sprite walking left
+    else if(!lookingDirection && abs(vx) > 0 && abs(vy) == 0){
+      frameSequence = 8;
+      if(currentFrame + 26 > 33) currentFrame = 7;
+      image(spriteImagesStudent[currentFrame+26], x + halfWidth, y + 32);    
+    }
+    
+    // Sprites jumping right
+    else if(lookingDirection && vy < 0){
+      frameSequence = 3;
+      if(currentFrame + 0 > 33) currentFrame = 33;
+      image(spriteImagesStudent[currentFrame+0], x + halfWidth, y + 32);    
+    }
+    
+    // Sprites falling right
+    else if(lookingDirection && vy > 0){
+      frameSequence = 3;
+      if(currentFrame + 3 > 33) currentFrame = 30;
+      image(spriteImagesStudent[currentFrame+3], x + halfWidth, y + 32);
+    }
+    
+    // Sprites jumping left
+    else if(!lookingDirection && vy < 0){
+      frameSequence = 3;
+      if(currentFrame + 20 > 33) currentFrame = 13;
+      image(spriteImagesStudent[currentFrame+20], x + halfWidth, y + 32);    
+    }
+    
+    // Sprites falling left
+    else if(!lookingDirection && vy > 0){
+      frameSequence = 3;
+      if(currentFrame + 23 > 33) currentFrame = 10;
+      image(spriteImagesStudent[currentFrame+23], x + halfWidth, y + 32);
+    }
+    
+    // Sprites idling
+    else if(abs(vx) == 0 && abs(vy) ==0){
+      frameSequence = 6;
+      if(currentFrame + 6 > 33) currentFrame = 27;
+      image(spriteImagesStudent[currentFrame+6], x + halfWidth, y + 32);
     }
     
     if(frameHold == 8){

@@ -29,7 +29,7 @@ float BOUNCE = -0.7;
 float GROUND_LEVEL = 700.00;
 float JUMP_SPEED = -10;
 
-int frames = 33;
+int frames;
 int monstersAmount = 0;
 int playerScore = 0;
 int previousScore = 0;
@@ -81,10 +81,21 @@ void setup(){
   
   student.setGender(weather.weatherState);
   
+  frames = student.gender ? 34 : 33;
+  
   spriteImagesStudent = new PImage[frames];
-  for(int i = 0; i < frames; ++i){
-  spriteImagesStudent[i] = loadImage("Individual Sprites/student"+nf(i,2)+".png");
-  spriteImagesStudent[i].resize(135,100);
+   
+  if(!student.gender){ // male
+    for(int i = 0; i < frames; ++i){
+    spriteImagesStudent[i] = loadImage("Individual Sprites/student"+nf(i,2)+".png");
+    spriteImagesStudent[i].resize(135,100);
+    }
+  }
+  else{ // Female
+    for(int i = 0; i < frames; ++i){
+    spriteImagesStudent[i] = loadImage("Individual Sprites Female/student"+nf(i,2)+".png");
+    spriteImagesStudent[i].resize(135,100);
+    }
   }
 }
 
@@ -187,7 +198,7 @@ void draw(){
   
     flashlight.display();
   
-    //displayPositionData();
+    displayPositionData();
     
     displayPlayerHealth();
     displayFlashlightBattery();
