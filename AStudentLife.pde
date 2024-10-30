@@ -5,6 +5,8 @@ import processing.sound.*;
 SoundFile mainSong;
 SoundFile jumpSound;
 
+PFont dayDream;
+
 // Colors for quick color usage
 color LIGHT_GREY = color(50,50,50);
 color DARK_GREY = color(20,20,20);
@@ -14,11 +16,16 @@ color DARK_BLUE = color(39,73,95);
 color PURPLE_NIGHT = color(22,12,41);
 color MOON_COLOR = color(255, 228, 173);
 color RED = color(255,0,0);
+color YOU_LOST_RED = color(190, 30, 45);
 
 // Global world variables
 PImage flashlightMask;
 PImage groundTile;
 PImage platformImage;
+PImage mainMenu;
+PImage instructionsImage;
+PImage youLost;
+PImage youWon;
 
 //PImage sceneryTile;
 PImage spriteImagesStudent[];
@@ -78,10 +85,14 @@ void setup(){
   mainSong = new SoundFile(this, "mainSong.wav");
   jumpSound = new SoundFile(this, "jump.wav");
   worldSounds.playMainSong();
-  //frameRate(144);
+  
+  dayDream = createFont("Daydream.ttf", 24);
+  
+  youWon = loadImage("youWon.png");
   flashlightMask = loadImage("FlashlightMask.png");
   groundTile = loadImage("ground.png");
-  //sceneryTile = loadImage("scenery.png");
+  instructionsImage = loadImage("instructions.png");
+  youLost = loadImage("youLost.png");
  
   imageMode(CENTER);
   size(1500,800);
@@ -99,6 +110,8 @@ void setup(){
   //}
   
   platformImage = loadImage("platform.png");
+  
+  mainMenu = loadImage("mainMenu.png");
   
   frames = student.gender ? 34 : 33;
   
@@ -122,36 +135,44 @@ void draw(){
   
   // GAME OVER
   if(gameOver){
-    background(0);
-    fill(WHITE);
-    text("You lost you silly billy! Press R to restart or escape to quit!", 400, height/2);
-    String lastScore = "Your score was: " + previousScore;
-    text(lastScore, 400, height/2 + 100);
+    if(buttons.size() < 2){
+      buttons.add(new Button(390, 485, 277, 90, "Restart", YOU_LOST_RED));
+      buttons.add(new Button(833, 485, 277, 90, "Quit", YOU_LOST_RED));
+    }
+    
+    image(youLost, 750, 400);
+    
+    textFont(dayDream);
+    fill(MOON_COLOR);
+    text(previousScore, 880, height/2 + 8);
+    for(Button button : buttons){
+      if(button.name == "Restart" && button.pressed){
+        resetGame();
+        gameOver = false;
+      }
+      if(button.name == "Quit" && button.pressed) {
+        exit();
+      }
+    }
+    if(!gameOver) buttons.clear();
   }
   
   // GAME WON
   if(gameWon){
-    if(buttons.get(0).name == "Pause") buttons.remove(0);
-    if(buttons.size() < 1) buttons.add(new Button(550,500,300,50, "Accept and live a nice life"));
-    background(WHITE);
-    fill(0);
-    text("You did it! You accepted the responsibilities instead of avoiding them and you lived happily ever after!!", 200, height/2);
-    buttons.get(0).display();
+    if(buttons.size() < 1) buttons.add(new Button(298,485,904,90, "Accept and live a nice life", PURPLE_NIGHT));
+    image(youWon, 750, 400);
     if(buttons.get(0).name == "Accept and live a nice life" && buttons.get(0).pressed) exit();
   }
   
   // FIRST TIME START MENU
   if(firstGame){
     if(buttons.size() < 2){
-      buttons.add(new Button(500, 500, 200, 50, "Start"));
-      buttons.add(new Button(800, 500, 200, 50, "Instructions"));
+      buttons.add(new Button(390, 485, 277, 90, "Start", PURPLE_NIGHT));
+      buttons.add(new Button(833, 485, 277, 90, "Instructions", PURPLE_NIGHT));
     }
-    background(0);
-    fill(WHITE);
-    text("Welcome to A Student Life!!", 620, height/2);
+    image(mainMenu, 750, 400);
 
     for(Button button : buttons){
-      button.display();
       if(button.name == "Start" && button.pressed){
         firstGame = false;
       }
@@ -165,10 +186,8 @@ void draw(){
   
   // INSTRUCTIONS
   if(instructions){
-    if(buttons.size() < 1) buttons.add(new Button(650,500,200,50, "Start"));
-    background(0);
-    fill(WHITE);
-    text(instructionsText,300,250);
+    if(buttons.size() < 1) buttons.add(new Button(612,646,277,90, "Start", PURPLE_NIGHT));
+    image(instructionsImage, 750, 400);
     
     buttons.get(0).display();
     if(buttons.get(0).name == "Start" && buttons.get(0).pressed) instructions = false;
@@ -180,8 +199,6 @@ void draw(){
     if(student.directionLeft == true) GLOBAL_WORLD_COORDINATE -= student.vx;
     if(student.directionRight == true) GLOBAL_WORLD_COORDINATE -= student.vx;
       
-    if(buttons.size() < 1) buttons.add(new Button(1350,50,100,50, "Pause"));
-
     if(spawnTime % monsterSpawnRate == 0 && !timeLock && spawnTime != 0){
       timeLock = true;
       timeWhenLocked = spawnTime;
@@ -207,13 +224,13 @@ void draw(){
     student.collisionSide = platformCollision(student, closestPlatform(student, platforms));
 
     // GAME OVER
-    if(student.isHealthEmpty() && playerScore > 100){
+    if(student.isHealthEmpty() && playerScore >= 100){
       previousScore = playerScore;
       gameOver();
     }
   
     // GAME WON
-    if(student.isHealthEmpty() && playerScore <= 100){
+    if(student.isHealthEmpty() && playerScore < 100){
       gameWon();
     }
   
@@ -225,8 +242,6 @@ void draw(){
     
     displayPlayerHealth();
     displayFlashlightBattery();
-    buttons.get(0).display();
-    if(buttons.get(0).name == "Start" && buttons.get(0).pressed) pause = true;
   
     displayScore();
   
@@ -290,7 +305,8 @@ void spawnPlatforms(){
 }
 
 void displayScore(){
-  fill(WHITE);
+  fill(MOON_COLOR);
+  textFont(dayDream);
   String playerScoreStr = "\nScore: " + playerScore;
   text(playerScoreStr,50,150);
 }

@@ -53,7 +53,7 @@ class Monster {
     type = (random(-10,10) > 0) ? 1 : 2;
     //type = 2;
     if(type == 1){
-      frames = 20;
+      frames = 21;
       sprites = new PImage[frames];
       for(int i = 0; i < frames; ++i){
         sprites[i] = loadImage("Type 1/monster"+nf(i,2)+".png");
