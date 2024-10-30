@@ -182,7 +182,6 @@ void draw(){
     if(buttons.size() < 1) buttons.add(new Button(612,646,277,90, "Start", PURPLE_NIGHT));
     image(instructionsImage, 750, 400);
     
-    buttons.get(0).display();
     if(buttons.get(0).name == "Start" && buttons.get(0).pressed) instructions = false;
     if(!instructions) buttons.clear();
   }
