@@ -48,16 +48,13 @@ class Monster {
     collisionSide = "";
     currentFrame = 0;
     lookingDirection = true;
-    frameSequence = 6; // temp value
     frameOffset = 0;
     type = (random(-10,10) > 0) ? 1 : 2;
-    //type = 2;
     if(type == 1){
       frames = 21;
       sprites = new PImage[frames];
       for(int i = 0; i < frames; ++i){
         sprites[i] = loadImage("Type 1/monster"+nf(i,2)+".png");
-        //sprites[i].resize(135,100);
        }
     }
     if(type == 2){
@@ -68,8 +65,6 @@ class Monster {
         sprites[i].resize(115,110);
        }
     }
-    //position.x = 50;
-    //position.y = GROUND_LEVEL  - size/2;
     float leftOrRight = random(-1,1);
     if(leftOrRight < 0) spawn(target.x + random(100, 600), target.y - random(0, 150));
     else spawn(target.x + random(-600, -100), target.y - random(50, 150));
@@ -232,12 +227,6 @@ class Monster {
       isOnGround = false;
       FRICTION = 1;
     }
-    
-    /*
-    if(!up && !down && !left && !right){
-      FRICTION = 0.96;
-      //GRAVITY = 0.3;
-    }*/
     
     vx += accelerationX;
     vy += accelerationY;

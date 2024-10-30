@@ -52,8 +52,6 @@ class Student {
     
     worldSounds = newWorldSounds;
     
-    //position.x = 50;
-    //position.y = GROUND_LEVEL  - size/2;
     spawn(x, y);
   }
 
@@ -236,7 +234,6 @@ class Student {
       noFill();
       stroke( beingAttacked ? color( 255, 0, 0 ) : color( 255, 0, 255 ) );
       strokeWeight( beingAttacked ? 2 : 1 );
-      //circle( position.x, position.y, size );
       rect(x,y,w,h);
     }
     
