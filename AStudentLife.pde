@@ -2,6 +2,37 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import processing.sound.*;
 
+/*
+PROGRAM REQUIREMENT EXPLANATION:
+
+The used graphics are consistent in style. Own look and feel / design - The background, ground, buildings,
+  platforms are all of my own design.
+  
+The virtual world contains automatic movement - The responsibilities (enemies) follow the player using my own algorithm.
+
+The assignment contains own code (Student can explain all details) - 0 code was directly copy pasted from the internet,
+  although some parts were done alongside a tutorial.
+  
+The “Creatures” and “player” (1st person is allowed) are objects of a class. - All the responsibilities (enemies) and
+   the player are classes.
+
+The virtual world is interactive. You can move around and at least one other kind of interaction is possible. - 
+  You can move to the right to the left and up. You can also jump on top of platforms and jump from platform to platform.
+  
+At least two of the following inputs are used in the interaction: Mouse, Keyboard, Camera, Sound. - You move with
+  keyboard input and you use your mouse to point the flashlight.
+  
+An Array(list) is used to store multiple (at least 10) creatures or other objects. - There is virtually an unlimited
+  number of enemies possible that are all stored in an arraylist. The longer you survive you the more enemies
+  there will be, and if you survive long enough thus number can be far above 100;
+  
+By the use of an API, internet data influences the virtual world in some way. - I used a weather API and depending
+  on the current weather in Enschede the player will either be a female or a male.
+  
+Apart from the library for the API another library is used. - Apart from the API I used the sound library to play 
+  a theme while you play and to play a sound effect whenever the player jumps.
+*/
+
 SoundFile mainSong;
 SoundFile jumpSound;
 
